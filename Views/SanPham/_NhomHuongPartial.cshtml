@@ -1,0 +1,25 @@
+﻿
+
+@model IEnumerable<Perfume.Models.NhomHuong>
+<section id="fragrance-groups" class="container text-center" style="padding:50px 0">
+    <h2 class="text-uppercase" style="font-weight:bold;margin-bottom:40px">
+        Nước hoa theo nhóm hương
+    </h2>
+
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-xs-6 col-sm-4 col-md-2">
+                <div class="fragrance-item">
+                    <a href="@Url.Action("SanPhamTheoNhomHuong", "SanPham", new { id = item.MaNhomHuong })">
+                        <img src="@Url.Content("~/Images/" + item.Anh)" alt="@item.TenNhomHuong" />
+                        <p>@item.TenNhomHuong</p>
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+
+

@@ -1,0 +1,467 @@
+.navbar {
+  position: fixed; /* Cố định vị trí */
+  top: 0; /* Dính lên trên */
+  left: 0;
+  width: 100%; /* Chiếm toàn chiều ngang */
+  background: #333;
+  color: #fff;
+  padding: 10px;
+  z-index: 1000;
+}
+/*      */
+body {
+  padding-top: 70px;
+}
+
+.navbar-custom {
+  background: #ffffff; /* nền trắng */
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); /* bóng mờ nhẹ */
+  position: fixed; /* cố định trên cùng */
+  top: 0;
+  left: 0;
+  width: 100%; /* full chiều ngang */
+  z-index: 9999; /* nổi lên trên cùng */
+}
+
+.navbar-custom .navbar-brand {
+  color: #009688 !important; /* xanh ngọc */
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.navbar-custom .nav > li > a {
+  color: #333 !important;
+  font-weight: 500;
+  font-size: 15px;
+  padding: 15px 20px;
+  transition: 0.3s;
+}
+
+.navbar-custom .nav > li > a:hover,
+.navbar-custom .nav > li.active > a {
+  color: #000000 !important; /* đỏ */
+  font-weight: bold;
+  font-size: 16px;
+  background-color: transparent !important;
+}
+
+.navbar-custom .nav > li > a::after,
+.navbar-custom .nav > li.active > a {
+  content: "";
+  width: 0;
+  height: 2px;
+  background-color: #f0dc82;
+  display: block;
+  transition: 0.5s;
+}
+
+.navbar-custom .nav > li > a:hover::after,
+.navbar-custom .nav > li.active > a {
+  width: 100%;
+}
+
+/* Dropdown menu */
+.navbar-custom .dropdown-menu {
+  background: #ffffff;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-custom .dropdown-menu > li > a {
+  color: #333 !important;
+  padding: 10px 20px;
+  transition: 0.3s;
+}
+
+/* Hover trong dropdown */
+.navbar-custom .dropdown-menu > li > a:hover {
+  color: #f0dc82 !important; /* chữ đỏ */
+  font-weight: 600;
+  font-size: 15.5px;
+  background: transparent; /* giữ nền trắng */
+}
+
+/* */
+.navbar-brand b {
+  color: rgb(82, 81, 81) !important;
+}
+#searchDropdown {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 60px; /* chỉnh để nằm ngay dưới icon 🔍 */
+      background: #fff;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    #searchDropdown input {
+      width: 200px;
+    }
+
+    .glyphicon {
+      font-size: 18px;
+    }
+/* ==== Banner chính ==== */
+#main-banner {
+  position: relative;
+  width: 100%;
+  height: 500px; /* đổi ảnh tùy bạn */
+  margin-top: 30px; /* tránh dính navbar fixed */
+}
+
+#main-banner .banner-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.35); /* lớp phủ mờ cho đẹp */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+#main-banner .banner-text h1 {
+  color: #fff;
+  font-size: 42px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+#main-banner .banner-text p {
+  color: #f8f8f8;
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+
+
+.btn-banner {
+  background-color: #f0dc82;
+  color: #333;
+  padding: 10px 25px;
+  font-weight: 600;
+  border-radius: 25px;
+  transition: 0.3s;
+}
+
+.btn-banner:hover {
+  background-color: #e0c968;
+  text-decoration: none;
+  color: #111;
+}
+
+#fragrance-groups .fragrance-item {
+    margin-bottom: 30px;
+  }
+
+  #fragrance-groups .fragrance-item img {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  #fragrance-groups .fragrance-item img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  }
+
+  #fragrance-groups .fragrance-item p {
+    margin-top: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #222;
+  }
+
+  #fragrance-groups .fragrance-item a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  /* Căn giữa và giữ đều khoảng cách */
+#autumn-winter .row,
+#woody-perfume .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+/* ==== Mùa Thu - Đông & Hương Gỗ ==== */
+#autumn-winter .product-card,
+#woody-perfume .product-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  padding: 20px;
+  margin-bottom: 30px;
+  transition: all 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+#autumn-winter .product-card img,
+#woody-perfume .product-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  transition: transform 0.3s ease;
+}
+
+#autumn-winter .product-card:hover img {
+  transform: scale(1.05);
+}
+
+#autumn-winter .product-card h4 {
+  font-size: 18px;
+  font-weight: bold;
+  color: #222;
+  margin-bottom: 8px;
+}
+
+#autumn-winter .product-card p {
+  color: #555;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#autumn-winter .product-card:hover {
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  transform: translateY(-4px);
+}
+/* --- Hiển thị icon khi hover ảnh --- */
+.product-card {
+  background: #fff;
+  border: 1px solid #eee;
+  padding: 15px;
+  transition: all 0.3s ease;
+  margin-bottom: 20px;
+  border-radius: 8px;
+}
+
+.product-card img {
+  width: 100%;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover img {
+  transform: scale(1.05);
+}
+
+/* Ẩn nút điều hướng mặc định */
+.carousel {
+  position: relative;
+}
+
+.carousel-control {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 36px;
+  color: #000;
+  text-shadow: none;
+  opacity: 0;
+  visibility: hidden; /* Ẩn hoàn toàn khi không hover */
+  transition: opacity 0.3s ease, color 0.3s ease, visibility 0.3s ease;
+  z-index: 10;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.carousel:hover .carousel-control {
+  opacity: 1;
+  visibility: visible; /* Hiện ra khi hover vào carousel */
+}
+
+.carousel-control.left {
+  left: -100px;
+}
+
+.carousel-control.right {
+  right: -100px;
+}
+
+.carousel-control:hover {
+  color: #555; /* Hiệu ứng đổi màu khi hover vào mũi tên */
+}
+
+.carousel-control.left,
+.carousel-control.right {
+  background: none !important;
+  filter: none !important;
+}
+.xem-tat-ca-btn {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  border: 1px solid #000;
+  background-color: #000; /* Nền đen */
+  color: #fff; /* Chữ trắng */
+  font-weight: 500;
+  padding: 10px 25px;
+  border-radius: 25px;
+  transition: color 0.3s ease;
+}
+
+.xem-tat-ca-btn::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 0;
+  background-color: #fff; /* Hiệu ứng kéo nền trắng lên */
+  z-index: -1;
+  transition: height 0.5s ease;
+  border-radius: 25px;
+}
+
+.xem-tat-ca-btn:hover {
+  color: #000; /* Khi hover chữ đen */
+}
+
+.xem-tat-ca-btn:hover::before {
+  height: 100%; /* Hiệu ứng kéo trắng phủ lên */
+}
+
+
+#main-banner2 {
+    position: relative;
+    width: 100%;
+    height: 500px; /* đổi ảnh tùy bạn */
+    margin-top: 30px; /* tránh dính navbar fixed */
+}
+
+#main-banner .banner-overlay2 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.35); /* lớp phủ mờ cho đẹp */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.footer {
+  background-color: #c6bdbdd2;
+  color: #000;
+  font-family: 'Helvetica Neue', sans-serif;
+  padding: 60px 0 20px;
+  border-top: 1px solid #eee;
+}
+
+.footer .footer-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+}
+
+.footer-col h4 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  text-transform: capitalize;
+}
+
+.footer-col p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-col ul li {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.footer-col ul li i {
+  margin-right: 8px;
+  color: #000;
+}
+
+.footer-col ul li a {
+  color: #000;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-col ul li a:hover {
+  color: #777;
+}
+
+/* Form email */
+.footer-email {
+  position: relative;
+  margin-bottom: 15px;
+}
+
+.footer-email input {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #000;
+  padding: 8px 30px 8px 0;
+  font-size: 14px;
+  outline: none;
+}
+
+.footer-email i {
+  position: absolute;
+  right: 0;
+  top: 8px;
+  font-size: 20px;
+  color: #777;
+  cursor: pointer;
+}
+
+/* Social icons */
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-social a {
+  color: #000;
+  font-size: 30px;
+  transition: transform 0.3s, color 0.3s;
+}
+
+.footer-social a:hover {
+  color: #777;
+  transform: scale(1.1);
+}
+
+/* Dòng dưới cùng */
+.footer-bottom {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 80px; /* có thể thay đổi tùy ý */
+  border-top: 1px solid #eee;
+}
+
+

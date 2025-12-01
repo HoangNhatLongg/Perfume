@@ -1,0 +1,196 @@
+﻿@model Perfume.Models.KhachHangVM
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký</title>
+    <link rel="icon" href="images/LOGO.png" type="images/x-icon">
+    <link rel="stylesheet" href="fontawesome-free-6.5.1-web/css/all.min.css">
+    <style type="text/css">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f0f0f0;
+        }
+
+        .container {
+            position: relative;
+            width: 460px;
+            height: 700px;
+            border-radius: 12px;
+            padding: 20px 30px 120px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .dangnhap header {
+            font-size: 30px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .container form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        form input {
+            outline: none;
+            border: none;
+            padding: 10px 15px;
+            font-size: 16px;
+            font-weight: 400;
+            border-radius: 8px;
+        }
+
+        form a {
+            text-align: center;
+            font-size: 14px;
+            color: black
+        }
+
+            form a:hover {
+                color: red;
+            }
+
+        form button {
+            border: none;
+            background-color: black;
+            color: white;
+            font-size: 16px;
+            padding: 10px 15px;
+            border-radius: 8px;
+        }
+
+        .separator {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+            .separator .line {
+                width: 100%;
+                height: 1px;
+                background-color: black;
+            }
+
+        .social-button {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+            .social-button button {
+                width: 100%;
+                padding: 10px;
+                border: none;
+                font-size: 14px;
+                border-radius: 8px;
+            }
+
+                .social-button button#fb {
+                    background-color: #5f89e2;
+                    color: black;
+                }
+
+                .social-button button#gg {
+                    background-color: white;
+                    color: black;
+                }
+
+                .social-button button:hover {
+                    transform: scale(1.1);
+                }
+
+        #dangnhap {
+            width: 100%;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+            #dangnhap a {
+                color: black;
+            }
+
+                #dangnhap a:hover {
+                    color: red;
+                }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="dangnhap">
+            <header>Đăng ký</header>
+
+            @using (Html.BeginForm("DangKy", "User", FormMethod.Post))
+            {
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                    @Html.TextBoxFor(m => m.HoTen, new { placeholder = "Họ và tên"})
+                    @Html.ValidationMessageFor(m => m.HoTen, "", new { @class = "error" })
+               
+
+                    @Html.TextBoxFor(m => m.Email, new { placeholder = "Email đăng ký", type = "email"})
+                    @Html.ValidationMessageFor(m => m.Email, "", new { @class = "error" })
+               
+
+                    @Html.TextBoxFor(m => m.TenDN, new { placeholder = "Tên đăng nhập"})
+                    @Html.ValidationMessageFor(m => m.TenDN, "", new { @class = "error" })
+               
+
+                    @Html.PasswordFor(m => m.MatKhau, new { placeholder = "Mật khẩu"})
+                    @Html.ValidationMessageFor(m => m.MatKhau, "", new { @class = "error" })
+               
+
+                    @Html.PasswordFor(m => m.MatKhauNL, new { placeholder = "Mật khẩu nhập lại"})
+                    @Html.ValidationMessageFor(m => m.MatKhauNL, "", new { @class = "error" })
+               
+
+                <button type="submit" class="btn">Đăng ký</button>
+            }
+
+            <div class="msg">@TempData["ThongBao"]</div> <div class="msg">@TempData["ThongBao"]</div>
+            
+
+            <div class="separator">
+                <div class="line"></div>
+                <p>Hoặc</p>
+                <div class="line"></div>
+            </div>
+            <div class="social-button">
+                <button id="fb">Đăng ký với facebook <i class="fa-brands fa-facebook"></i></button>
+                <button id="gg">Đăng ký với Google <i class="fa-brands fa-google"></i></button>
+            </div>
+            <div id="dangnhap">
+
+                <a href="@Url.Action("DangNhap", "User")">
+                    <i class="fa-solid fa-arrow-left"></i> Đăng nhập
+                </a>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

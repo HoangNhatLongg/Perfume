@@ -1,0 +1,109 @@
+﻿<nav class="navbar navbar-default navbar-custom">
+    <div class="container">
+        <div class="navbar-header">
+            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar1" aria-expanded="false">
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand" href="/TrangChu/Index"><b>H E L I O S</b></a>
+        </div>
+        <div class="collapse navbar-collapse" id="navbar1">
+            <ul class="nav navbar-nav">
+                <li class="active"><a href="/TrangChu/Index">Trang chủ</a></li>
+                <li><a href="">Giới Thiệu</a></li>
+                <li><a href="">Liên Hệ</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Nước Hoa<span class="caret"></span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">Chanel</a></li>
+                        <li><a href="#">Dior</a></li>
+                        <li><a href="#">Yves Saint Laurent (YSL)</a></li>
+                        <li><a href="#">Gucci</a></li>
+                        <li><a href="#">Calvin Klein</a></li>
+                        <li><a href="#">Jean Paul Gaultier</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Theo Nhóm<span class="caret"></span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">Aromatic</a></li>
+                        <li><a href="#">Gourmand</a></li>
+                        <li><a href="#">Phương Đông</a></li>
+                        <li><a href="#">Floral</a></li>
+                        <li><a href="#">Fruity</a></li>
+                        <li><a href="#">Woody</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Blog <span class="caret"></span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">Kiến Thức Nước Hoa</a></li>
+                        <li><a href="#">Từ Điển Nước Hoa</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <ul class="nav navbar-nav navbar-right">
+                <li><a href="#" id="searchToggle"><span class="glyphicon glyphicon-search"></span></a></li>
+                <li class="dropdown">
+                    @if (Session["TaiKhoan"] != null)
+                    {
+                        var kh = (Perfume.Models.KhachHang)Session["TaiKhoan"];
+                        <li class="dropdown" style="color:black;">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false" aria-haspopup="true"> Xin chào, @kh.HoTen <span class="caret"></span></a>
+                            <ul class="dropdown-menu">
+                                <a href="@Url.Action("DangXuat", "User")" style="text-decoration:none; padding-left: 2px; text-align:center">Đăng xuất</a>
+                            </ul>
+
+                        </li>
+                    }
+                    else
+                    {
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false" aria-haspopup="true">Người dùng <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/User/DangKy"><span class="glyphicon glyphicon-user"></span> Đăng ký</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/User/DangNhap"><span class="glyphicon glyphicon-log-in"></span> Đăng nhập</a></li>
+                        </ul>
+                    }
+                </li>
+                <li><a href="/GioHang/GioHang"><span class="glyphicon glyphicon-shopping-cart"></span></a></li>
+            </ul>
+        </div>
+    </div>
+    <div id="searchDropdown">
+        <form action="/search" method="get" class="form-inline">
+            <div class="form-group">
+                <input type="text" class="form-control" name="q" placeholder="Tìm sản phẩm, thương hiệu...">
+            </div>
+            <button type="submit" class="btn btn-default">
+                <span class="glyphicon glyphicon-search"></span>
+            </button>
+        </form>
+    </div>
+</nav>
+
+<script>
+    $(document).ready(function () {
+      $("#searchToggle").click(function (e) {
+        e.preventDefault();
+        $("#searchDropdown").fadeToggle(200);
+        $("input[name='q']").focus();
+      });
+      // Hover mở dropdown (thay vì click)
+    $('.navbar-nav .dropdown').hover(
+        function () {
+            $(this).addClass('open');
+        },
+        function () {
+            $(this).removeClass('open');
+        }
+        );
+
+    $(document).click(function (e) {
+        if (!$(e.target).closest("#searchDropdown, #searchToggle").length) {
+          $("#searchDropdown").fadeOut(200);
+        }
+      });
+    });
+</script>

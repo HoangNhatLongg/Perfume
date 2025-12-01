@@ -1,0 +1,336 @@
+﻿
+@{
+    ViewBag.Title = "GioHang";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style type="text/css">
+    * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- 2. HEADER (Logo giả lập) --- */
+        header {
+            padding: 30px 0;
+            text-align: center;
+            border-bottom: 1px solid #f0f0f0;
+            margin-bottom: 50px;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- 3. CART LAYOUT --- */
+        .cart-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 100px;
+        }
+
+        /* Cột trái: Danh sách sản phẩm */
+        .cart-items {
+            flex: 2; /* Chiếm 2 phần */
+            min-width: 300px;
+        }
+
+        /* Header của bảng sản phẩm */
+        .cart-table-header {
+            display: grid;
+            grid-template-columns: 3fr 1fr 1fr 1fr 0.5fr;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #000;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        /* Từng dòng sản phẩm */
+        .cart-item {
+            display: grid;
+            grid-template-columns: 3fr 1fr 1fr 1fr 0.5fr;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        /* Chi tiết sản phẩm (Ảnh + Tên) */
+        .item-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .item-img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain; /* Giữ tỉ lệ ảnh */
+            background-color: #f9f9f9;
+            padding: 5px;
+        }
+        .item-details h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .item-details span {
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        /* Bộ đếm số lượng (+ -) */
+        .qty-group {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            width: fit-content;
+        }
+        .qty-btn {
+            background: #fff;
+            border: none;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .qty-btn:hover {
+            background: #000;
+            color: #fff;
+        }
+        .qty-input {
+            width: 40px;
+            text-align: center;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+        .qty-input:focus { outline: none; }
+
+        /* Giá tiền */
+        .price, .subtotal {
+            font-weight: 500;
+        }
+        .subtotal {
+            font-weight: 700;
+        }
+
+        /* Nút xóa */
+        .remove-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #ccc;
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+        .remove-btn:hover { color: #000; }
+
+        /* --- 4. ORDER SUMMARY (Cột phải) --- */
+        .cart-summary {
+            flex: 1; /* Chiếm 1 phần */
+            min-width: 300px;
+            background-color: #fdfdfd;
+            border: 1px solid #000;
+            padding: 30px;
+            height: fit-content;
+            /* Sticky position nếu muốn thanh toán trượt theo khi cuộn */
+            position: sticky;
+            top: 20px;
+        }
+
+        .summary-header {
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #000;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #000;
+        }
+
+        /* Nút Checkout */
+        .btn-checkout {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #000;
+            color: #fff;
+            text-align: center;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-top: 25px;
+            border: 1px solid #000;
+            transition: all 0.3s ease;
+        }
+        .btn-checkout:hover {
+            background-color: #fff;
+            color: #000;
+        }
+
+        .btn-continue {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.85rem;
+            text-decoration: underline;
+            color: #666;
+        }
+
+        /* --- 5. RESPONSIVE MOBILE --- */
+        @@media (max-width: 768px) {
+            .cart-table-header { display: none; } /* Ẩn header bảng trên mobile */
+
+            .cart-item {
+                grid-template-columns: 1fr; /* Chuyển thành 1 cột dọc */
+                gap: 15px;
+                position: relative;
+            }
+
+            .item-info { width: 100%; }
+
+            /* Căn chỉnh lại các phần tử con khi ở mobile */
+            .qty-group, .price, .subtotal {
+                margin-left: 100px; /* Đẩy sang phải để thẳng hàng với text tên SP */
+            }
+
+            .price::before { content: "Đơn giá: "; color: #999; font-weight: 300;}
+            .subtotal::before { content: "Thành tiền: "; color: #999; font-weight: 300;}
+
+            .remove-btn {
+                position: absolute;
+                top: 20px;
+                right: 0;
+            }
+        }
+</style>
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<br />
+<div class="container">
+    <div class="cart-wrapper">
+
+        <div class="cart-items">
+            <div class="cart-table-header">
+                <div>Sản phẩm</div>
+                <div>Giá</div>
+                <div>Số lượng</div>
+                <div>Tổng</div>
+                <div></div>
+            </div>
+
+            <div class="cart-item">
+                <div class="item-info">
+                    <img src="https://via.placeholder.com/150/000000/FFFFFF?text=Heilos+Black" alt="Nước hoa Heilos" class="item-img">
+                    <div class="item-details">
+                        <h4>Heilos Black Edition</h4>
+                        <span>100ml / EDP</span>
+                    </div>
+                </div>
+                <div class="price">2.500.000₫</div>
+                <div class="qty-group">
+                    <button class="qty-btn">-</button>
+                    <input type="text" value="1" class="qty-input" readonly>
+                    <button class="qty-btn">+</button>
+                </div>
+                <div class="subtotal">2.500.000₫</div>
+                <button class="remove-btn"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="cart-item">
+                <div class="item-info">
+                    <img src="https://via.placeholder.com/150/e0e0e0/000000?text=Heilos+White" alt="Nước hoa Heilos" class="item-img">
+                    <div class="item-details">
+                        <h4>Heilos White Musk</h4>
+                        <span>50ml / EDT</span>
+                    </div>
+                </div>
+                <div class="price">1.800.000₫</div>
+                <div class="qty-group">
+                    <button class="qty-btn">-</button>
+                    <input type="text" value="2" class="qty-input" readonly>
+                    <button class="qty-btn">+</button>
+                </div>
+                <div class="subtotal">3.600.000₫</div>
+                <button class="remove-btn"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+
+        <div class="cart-summary">
+            <div class="summary-header">Tóm tắt đơn hàng</div>
+
+            <div class="summary-row">
+                <span>Tạm tính</span>
+                <span>6.100.000₫</span>
+            </div>
+            <div class="summary-row">
+                <span>Vận chuyển</span>
+                <span>Miễn phí</span>
+            </div>
+
+            <div style="display: flex; gap: 5px; margin: 20px 0;">
+                <input type="text" placeholder="Mã giảm giá" style="flex:1; padding: 10px; border: 1px solid #ccc; outline: none;">
+                <button style="background: #000; color: #fff; border: none; padding: 0 15px; cursor: pointer;">ÁP DỤNG</button>
+            </div>
+
+            <div class="summary-total">
+                <span>Tổng cộng</span>
+                <span>6.100.000₫</span>
+            </div>
+
+            <a href="#" class="btn-checkout">Thanh toán ngay</a>
+            <a href="#" class="btn-continue">Tiếp tục xem sản phẩm</a>
+
+            <div style="margin-top: 30px; font-size: 0.8rem; color: #888; text-align: center;">
+                <p><i class="fas fa-shield-alt"></i> Bảo mật thanh toán</p>
+            </div>
+        </div>
+
+    </div>
+</div>

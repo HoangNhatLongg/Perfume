@@ -1,0 +1,297 @@
+﻿@model IEnumerable<Perfume.Models.SanPhamVM>
+@{
+    ViewBag.Title = "Trang chủ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@Html.Action("BannerPartial", "TrangChu")
+@Html.Action("NhomHuongPartial", "SanPham")
+
+<div class="row product-list">
+
+    @foreach (var item in Model)
+    {
+        var sp = item.SanPham;
+        var bt = item.BienThe;
+        var soDanhGia = item.SoDanhGia;
+        var rating = item.DiemTrungBinh;
+
+        <div class="col-md-3 col-sm-6 product-item">
+
+            <div class="product-card">
+
+                <div class="discount-tag">
+                    -15%
+                </div>
+
+                <div class="product-image">
+                    <img src="@Url.Content("~/Images/" + sp.Anh)" alt="@sp.TenSanPham" />
+                </div>
+
+                <h4 class="product-name">@sp.TenSanPham</h4>
+
+                <div class="product-rating">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        if (i <= rating)
+                        {
+                            <i class="fa fa-star checked"></i>
+                        }
+                        else
+                        {
+                            <i class="fa fa-star"></i>
+                        }
+                    }
+                    <span>(@soDanhGia)</span>
+                </div>
+
+                <div class="product-price">
+                    <span class="price">@bt.GiaBan.ToString("N0") ₫</span>
+                </div>
+
+                <div class="product-meta">
+                    <div>
+                        <i class="fa fa-wine-bottle"></i> @bt.DungTich ml
+                    </div>
+                    <div>
+                        <i class="fa fa-clock"></i> Lưu hương: @sp.DoLuuHuong
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>
+<!-- Phù hợp mùa Thu - Đông -->
+<section id="autumn-winter" class="container text-center" style="padding:60px 0">
+    <h2 class="text-uppercase" style="font-weight:bold;margin-bottom:15px">
+        Phù hợp mùa Thu - Đông
+    </h2>
+    <p style="color:#555;margin-bottom:40px;font-size:16px">
+        Gợi ý những mùi hương ấm áp, nồng nàn và quyến rũ dành riêng cho tiết trời se lạnh.
+    </p>
+
+    <div id="autumnCarousel" class="carousel slide" data-ride="carousel" data-interval="false">
+        <div class="carousel-inner">
+
+            <!-- Trang 1 -->
+            <div class="item active">
+                <div class="row">
+                    <div class="col-xs-6 col-sm-4 col-md-3">
+                        <div class="product-card">
+                            <img src="Images/Tom Ford Oud Wood.webp" alt="Tom Ford Oud Wood">
+                            <h4>Tom Ford Oud Wood 10ml</h4>
+                            <p>Hương gỗ trầm ấm áp, sang trọng và quyến rũ.</p>
+                            <p><b>599,000 VND</b></p>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-6 col-sm-4 col-md-3">
+                        <div class="product-card">
+                            <img src="Images/YSLBlackOpium.jpeg" alt="YSL Black Opium">
+                            <h4>YSL Black Opium 10ml</h4>
+                            <p>Ngọt ngào và bí ẩn với hương cà phê & vanilla.</p>
+                            <p><b>345,000 VND</b></p>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-6 col-sm-4 col-md-3">
+                        <div class="product-card">
+                            <img src="Images/Dior Sauvage Elixir.jpeg" alt="Dior Sauvage Elixir">
+                            <h4>Dior Sauvage Elixir 10ml</h4>
+                            <p>Đậm hương gỗ và gia vị, mạnh mẽ & nam tính.</p>
+                            <p><b>599,000 VND</b></p>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-6 col-sm-4 col-md-3">
+                        <div class="product-card">
+                            <img src="Images/Chanel Coco Mademoiselle.jpeg" alt="Chanel Coco Mademoiselle">
+                            <h4>Chanel Coco Mademoiselle 10ml</h4>
+                            <p>Thanh lịch, nữ tính, phù hợp ngày se lạnh.</p>
+                            <p><b>599,000 VND</b></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trang 2 -->
+            <div class="item">
+                <div class="row">
+                    <div class="col-xs-6 col-sm-4 col-md-3">
+                        <div class="product-card">
+                            <img src="Images/Le Labo Santal 33.jpeg" alt="Le Labo Santal 33">
+                            <h4>Le Labo Santal 33 10ml</h4>
+                            <p>Unisex — gỗ đàn hương, xạ hương, da thuộc.</p>
+                            <p><b>620,000 VND</b></p>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-6 col-sm-4 col-md-3">
+                        <div class="product-card">
+                            <img src="Images/MFK Baccarat Rouge.jpeg" alt="Baccarat Rouge 540">
+                            <h4>MFK Baccarat Rouge 540 10ml</h4>
+                            <p>Ngọt, ấm, quyến rũ, cực kỳ sang trọng.</p>
+                            <p><b>690,000 VND</b></p>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-6 col-sm-4 col-md-3">
+                        <div class="product-card">
+                            <img src="Images/Gucci Guilty Absolute.jpeg" alt="Gucci Guilty Absolute">
+                            <h4>Gucci Guilty Absolute 10ml</h4>
+                            <p>Nam tính mạnh mẽ, nồng nàn đầy cuốn hút.</p>
+                            <p><b>540,000 VND</b></p>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-6 col-sm-4 col-md-3">
+                        <div class="product-card">
+                            <img src="Images/Jo Malone Myrrh & Tonka.jpeg" alt="Jo Malone Myrrh & Tonka">
+                            <h4>Jo Malone Myrrh & Tonka 10ml</h4>
+                            <p>Gỗ, hổ phách, đậu tonka ấm áp và sang trọng.</p>
+                            <p><b>580,000 VND</b></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Nút điều hướng -->
+        <a class="left carousel-control" href="#autumnCarousel" data-slide="prev">
+            <span class="glyphicon glyphicon-chevron-left"></span>
+        </a>
+        <a class="right carousel-control" href="#autumnCarousel" data-slide="next">
+            <span class="glyphicon glyphicon-chevron-right"></span>
+        </a>
+    </div>
+
+    <div class="text-center" style="margin-top: 30px;">
+        <a href="/collections/mua-thu-dong" class="btn btn-default xem-tat-ca-btn">
+            <b>Xem tất cả >></b>
+        </a>
+    </div>
+</section>
+
+<section id="main-banner2">
+    <img src="~/Images/banner2.png" alt="Alternate Text" width="100%" height="500px" />
+    <div class="banner-overlay2">
+</section>
+
+<section id="woody-perfume" class="container text-center" style="padding:60px 0">
+    <h2 class="text-uppercase" style="font-weight:bold;margin-bottom:15px">
+        Nước hoa hương gỗ
+    </h2>
+    <p style="color:#555;margin-bottom:40px;font-size:16px">
+        Hương gỗ mang đến cảm giác ấm áp, mạnh mẽ và sang trọng — dành cho những ai yêu thích chiều sâu và sự tinh tế.
+    </p>
+
+    <div id="woodyCarousel" class="carousel slide" data-ride="carousel" data-interval="false">
+        <div class="carousel-inner">
+
+            <!-- Trang 1 -->
+            <div class="item active">
+                <div class="row">
+
+                    <div class="col-xs-6 col-sm-4 col-md-3">
+                        <div class="product-card">
+                            <img src="Images/Bleu de Chanel.jpeg" alt="Bleu de Chanel">
+                            <h4>Bleu de Chanel 10ml</h4>
+                            <p>Hương gỗ tươi mát và thanh lịch, biểu tượng của phái mạnh hiện đại.</p>
+                            <p><b>590,000 VND</b></p>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-6 col-sm-4 col-md-3">
+                        <div class="product-card">
+                            <img src="Images/Terre dHermes.jpeg" alt="Hermès Terre d’Hermès">
+                            <h4>Hermès Terre d’Hermès 10ml</h4>
+                            <p>Hương gỗ – cam – khoáng chất tinh tế và tự nhiên.</p>
+                            <p><b>570,000 VND</b></p>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-6 col-sm-4 col-md-3">
+                        <div class="product-card">
+                            <img src="Images/Tom Ford Oud Wood.webp" alt="Tom Ford Oud Wood">
+                            <h4>Tom Ford Oud Wood 10ml</h4>
+                            <p>Gỗ trầm hương sang trọng, ấm áp và đầy quyến rũ.</p>
+                            <p><b>599,000 VND</b></p>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-6 col-sm-4 col-md-3">
+                        <div class="product-card">
+                            <img src="Images/Acqua di Gio Profumo.jpeg" alt="Acqua di Giò Profumo">
+                            <h4>Acqua di Giò Profumo 10ml</h4>
+                            <p>Hương biển pha trộn gỗ trầm – tươi mát mà sâu lắng.</p>
+                            <p><b>560,000 VND</b></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trang 2 -->
+            <div class="item">
+                <div class="row">
+
+                    <div class="col-xs-6 col-sm-4 col-md-3">
+                        <div class="product-card">
+                            <img src="Images/Gucci Guilty Absolute.jpeg" alt="Gucci Guilty Absolute">
+                            <h4>Gucci Guilty Absolute 10ml</h4>
+                            <p>Gỗ da thuộc nồng nàn, mạnh mẽ và đầy bản lĩnh.</p>
+                            <p><b>540,000 VND</b></p>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-6 col-sm-4 col-md-3">
+                        <div class="product-card">
+                            <img src="Images/Creed Aventus.jpeg" alt="Creed Aventus">
+                            <h4>Creed Aventus 10ml</h4>
+                            <p>Sự hòa quyện giữa hương gỗ và trái cây, sang trọng & nam tính.</p>
+                            <p><b>680,000 VND</b></p>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-6 col-sm-4 col-md-3">
+                        <div class="product-card">
+                            <img src="Images/Le Labo Santal 33.jpeg" alt="Le Labo Santal 33">
+                            <h4>Le Labo Santal 33 10ml</h4>
+                            <p>Unisex – hương gỗ đàn hương và xạ hương đặc trưng.</p>
+                            <p><b>620,000 VND</b></p>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-6 col-sm-4 col-md-3">
+                        <div class="product-card">
+                            <img src="Images/Dior Homme Intense.jpeg" alt="Dior Homme Intense">
+                            <h4>Dior Homme Intense 10ml</h4>
+                            <p>Gỗ và iris thanh lịch, quyến rũ, sang trọng vượt thời gian.</p>
+                            <p><b>600,000 VND</b></p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Nút điều hướng -->
+        <a class="left carousel-control" href="#woodyCarousel" data-slide="prev">
+            <span class="glyphicon glyphicon-chevron-left"></span>
+        </a>
+        <a class="right carousel-control" href="#woodyCarousel" data-slide="next">
+            <span class="glyphicon glyphicon-chevron-right"></span>
+        </a>
+    </div>
+
+    <div class="text-center" style="margin-top: 30px;">
+        <a href="/collections/huong-go" class="btn btn-default xem-tat-ca-btn">
+            <b>Xem tất cả >></b>
+        </a>
+    </div>
+</section>
+
+

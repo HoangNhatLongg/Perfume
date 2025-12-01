@@ -1,0 +1,127 @@
+﻿@model IEnumerable<Perfume.Models.SanPhamVM>
+@{
+    ViewBag.Title = "DanhSachSanPham";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<div class="row product-list">
+
+    @foreach (var item in Model)
+    {
+        var sp = item.SanPham;
+        var bt = item.BienThe;
+        var soDanhGia = item.SoDanhGia;
+        var rating = item.DiemTrungBinh;
+
+        <div class="col-md-3 col-sm-6 product-item">
+
+            <div class="product-card">
+
+                <!-- Giảm giá -->
+                <div class="discount-tag">
+                    -15%
+                </div>
+
+                <!-- Ảnh -->
+                <div class="product-image">
+                    <img src="@Url.Content("~/Images/" + sp.Anh)" alt="@sp.TenSanPham" />
+                </div>
+
+                <!-- Tên -->
+                <h4 class="product-name">@sp.TenSanPham</h4>
+
+                <!-- Rating -->
+                <div class="product-rating">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        if (i <= rating)
+                        {
+                            <i class="fa fa-star checked"></i>
+                        }
+                        else
+                        {
+                            <i class="fa fa-star"></i>
+                        }
+                    }
+                    <span>(@soDanhGia)</span>
+                </div>
+
+                <!-- Giá -->
+                <div class="product-price">
+                    <span class="price">@bt.GiaBan.ToString("N0") ₫</span>
+                    <span class="old-price">390,000₫</span>
+                </div>
+
+                <!-- Thông số biến thể -->
+                <div class="product-meta">
+                    <div>
+                        <i class="fa fa-wine-bottle"></i> @bt.DungTich ml
+                    </div>
+                    <div>
+                        <i class="fa fa-clock"></i> Lưu hương: @sp.DoLuuHuong
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>
+
+<style>
+    .product-card {
+        border: none;
+        padding: 10px;
+        text-align: center;
+        position: relative;
+    }
+
+    .product-image img {
+        width: 100%;
+        border-radius: 5px;
+    }
+
+    .discount-tag {
+        background: black;
+        color: white;
+        padding: 4px 8px;
+        font-size: 13px;
+        position: absolute;
+        top: 10px;
+        left: 10px;
+    }
+
+    .product-name {
+        margin-top: 10px;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    .product-rating .checked {
+        color: gold;
+    }
+
+    .product-price .price {
+        color: #000;
+        font-weight: bold;
+        font-size: 16px;
+    }
+
+    .product-price .old-price {
+        margin-left: 5px;
+        text-decoration: line-through;
+        color: gray;
+        font-size: 14px;
+    }
+
+    .product-meta {
+        font-size: 13px;
+        margin-top: 10px;
+        color: #333;
+    }
+</style>
+
+
