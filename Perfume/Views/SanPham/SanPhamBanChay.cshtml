@@ -1,0 +1,158 @@
+﻿@model List<Perfume.Models.SanPhamVM>
+@{
+    ViewBag.Title = "Sản phẩm bán chạy";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .category-page {
+        padding: 50px 0;
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        color: #333;
+    }
+
+    .cat-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .cat-title {
+        font-size: 28px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+        color: #333;
+    }
+
+    .cat-subtitle {
+        font-size: 14px;
+        color: #777;
+        font-style: italic;
+    }
+
+    .product-card {
+        margin-bottom: 30px;
+        transition: all 0.3s ease;
+        text-decoration: none !important;
+        display: block;
+        position: relative;
+    }
+
+    .product-img-wrap {
+        position: relative;
+        overflow: hidden;
+        background: #f9f9f9;
+        padding-top: 120%;
+        width: 100%;
+    }
+
+    .product-img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .product-card:hover .product-img {
+        transform: scale(1.05);
+    }
+
+    .badge-sold {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        background: #d10000;
+        color: white;
+        padding: 4px 10px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: bold;
+    }
+
+    .product-info {
+        padding-top: 15px;
+        text-align: center;
+    }
+
+    .product-brand {
+        font-size: 11px;
+        text-transform: uppercase;
+        color: #999;
+        margin-bottom: 5px;
+        letter-spacing: 1px;
+    }
+
+    .product-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: #000;
+        margin: 0 0 5px;
+        text-transform: uppercase;
+    }
+
+    .product-price {
+        font-size: 14px;
+        color: #333;
+        font-weight: 500;
+    }
+</style>
+
+
+<section class="container category-page">
+
+    <div class="cat-header">
+        <h2 class="cat-title">SẢN PHẨM BÁN CHẠY</h2>
+        <div class="cat-subtitle">Những sản phẩm hot nhất được chọn mua nhiều nhất</div>
+    </div>
+
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            var sp = item.SanPham;
+            var bt = item.BienThe;
+            decimal giaBan = bt?.GiaBan ?? 0;
+
+            <div class="col-xs-6 col-sm-6 col-md-3">
+                <a href="@Url.Action("ChiTietSanPham", "SanPham", new { id = sp.MaSanPham })"
+                   class="product-card">
+
+                    <div class="product-img-wrap">
+
+                        <div class="badge-sold">Đã bán: @item.TongDaBan</div>
+
+                        <img src="@sp.Anh"
+                             class="product-img"
+                             alt="@sp.TenSanPham" />
+                    </div>
+
+                    <div class="product-info">
+
+                        @if (sp.HangNuocHoa != null)
+                        {
+                            <div class="product-brand">@sp.HangNuocHoa.TenHang</div>
+                        }
+
+                        <h3 class="product-name">@sp.TenSanPham</h3>
+
+                        <div class="product-price">
+                            @if (giaBan > 0)
+                            {
+                                <span>@giaBan.ToString("N0")₫</span>
+                            }
+                            else
+                            {
+                                <span style="font-size:12px; color:#888">Đang cập nhật</span>
+                            }
+                        </div>
+
+                    </div>
+
+                </a>
+            </div>
+        }
+    </div>
+
+</section>

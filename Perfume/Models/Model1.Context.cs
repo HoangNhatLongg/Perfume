@@ -35,5 +35,11 @@ namespace Perfume.Models
         public DbSet<SanPham> SanPhams { get; set; }
         public DbSet<YeuThich> YeuThiches { get; set; }
         public DbSet<NhomHuong> NhomHuongs { get; set; }
+        public DbSet<ADMIN> ADMINs { get; set; }
+        public DbSet<MENU> MENUs { get; set; }
+        public DbSet<TRANGTIN> TRANGTINs { get; set; }
+        public DbSet<GioHang> GioHangs { get; set; }
+        public DbSet<GioHangItem> GioHangItems { get; set; }
+        public DbSet<Banner> Banners { get; set; }
     }
 }

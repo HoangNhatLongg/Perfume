@@ -1,0 +1,281 @@
+﻿@{
+    ViewBag.Title = "Thanh Toán & Đặt Hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model Perfume.Models.ThanhToanVM
+
+@{
+    var items = ViewBag.CartItems as IEnumerable<Perfume.Models.GioHangItem>;
+    decimal tongTien = ViewBag.TongTien;
+}
+
+<style>
+    /* Reset & Fonts */
+    .checkout-wrapper {
+        padding: 50px 0;
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        color: #333;
+    }
+
+    /* Form Inputs */
+    .form-group label {
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .custom-input {
+        border-radius: 0;
+        border: 1px solid #ddd;
+        padding: 20px 15px; /* Input cao hơn cho sang */
+        font-size: 14px;
+        box-shadow: none;
+        height: auto;
+    }
+
+        .custom-input:focus {
+            border-color: #000;
+            box-shadow: none;
+        }
+
+    /* Layout Cột Phải (Tóm tắt đơn hàng) */
+    .order-summary-box {
+        background-color: #fafafa;
+        border: 1px solid #eee;
+        padding: 30px;
+        border-radius: 4px;
+    }
+
+    .summary-title {
+        font-size: 16px;
+        font-weight: bold;
+        text-transform: uppercase;
+        border-bottom: 2px solid #000;
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+    }
+
+    /* Danh sách sản phẩm nhỏ */
+    .mini-product-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 15px;
+    }
+
+    .mini-img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border: 1px solid #eee;
+        margin-right: 15px;
+    }
+
+    .mini-info {
+        flex-grow: 1;
+    }
+
+    .mini-name {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 3px;
+        display: block;
+    }
+
+    .mini-meta {
+        font-size: 12px;
+        color: #888;
+    }
+
+    .mini-price {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    /* Tổng tiền */
+    .total-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        font-size: 14px;
+    }
+
+    .final-total {
+        font-size: 18px;
+        font-weight: bold;
+        border-top: 1px solid #ddd;
+        padding-top: 20px;
+        margin-top: 10px;
+        color: #000;
+    }
+
+    /* Phương thức thanh toán */
+    .payment-option {
+        border: 1px solid #ddd;
+        padding: 15px;
+        margin-bottom: 10px;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+    }
+
+        .payment-option:hover {
+            border-color: #999;
+        }
+
+        .payment-option input[type="radio"] {
+            margin-right: 10px;
+            margin-top: 0;
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+
+    .payment-label {
+        font-weight: 500;
+        cursor: pointer;
+        width: 100%;
+        margin: 0;
+    }
+
+    /* Nút Đặt hàng */
+    .btn-place-order {
+        background-color: #000;
+        color: #fff;
+        text-transform: uppercase;
+        font-weight: bold;
+        width: 100%;
+        padding: 18px;
+        border: none;
+        margin-top: 20px;
+        letter-spacing: 1px;
+        transition: background 0.3s;
+    }
+
+        .btn-place-order:hover {
+            background-color: #333;
+            color: #fff;
+        }
+
+    /* Section Header */
+    .section-header {
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 25px;
+        text-transform: uppercase;
+    }
+</style>
+
+<div class="container checkout-wrapper">
+    @using (Html.BeginForm())
+    {
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="row">
+            <div class="col-md-7" style="padding-right: 40px;">
+
+                <div class="section-header">1. Thông tin giao hàng</div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Họ và tên <span class="text-danger">*</span></label>
+                            @Html.TextBoxFor(m => m.TenNguoiNhan, new { @class = "form-control custom-input", placeholder = "VD: Nguyễn Văn A" })
+                            @Html.ValidationMessageFor(m => m.TenNguoiNhan, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Số điện thoại <span class="text-danger">*</span></label>
+                            @Html.TextBoxFor(m => m.SoDienThoai, new { @class = "form-control custom-input", placeholder = "VD: 0988xxxxxx" })
+                            @Html.ValidationMessageFor(m => m.SoDienThoai, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Địa chỉ nhận hàng <span class="text-danger">*</span></label>
+                    @Html.TextAreaFor(m => m.DiaChiNhan, new { @class = "form-control custom-input", rows = "3", placeholder = "Số nhà, tên đường, phường/xã..." })
+                    @Html.ValidationMessageFor(m => m.DiaChiNhan, "", new { @class = "text-danger" })
+                </div>
+
+                <br /><hr /><br />
+
+                <div class="section-header">2. Phương thức thanh toán</div>
+
+                <div class="payment-methods">
+                    <label class="payment-option">
+                        @Html.RadioButtonFor(m => m.PhuongThucThanhToan, "COD", new { @checked = "checked" })
+                        <span class="payment-label">
+                            <i class="fa fa-money" style="margin-right:8px"></i> Thanh toán khi nhận hàng (COD)
+                        </span>
+                    </label>
+
+                    <label class="payment-option">
+                        @Html.RadioButtonFor(m => m.PhuongThucThanhToan, "VNPAY")
+                        <span class="payment-label">
+                            <i class="fa fa-credit-card" style="margin-right:8px"></i> Thanh toán Online qua VNPAY
+                        </span>
+                        <img src="https://vinadesign.vn/uploads/images/2023/05/vnpay-logo-vinadesign-25-12-57-55.jpg" height="25" />
+                    </label>
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <div class="order-summary-box">
+                    <div class="summary-title">Đơn hàng của bạn (@(items != null ? items.Count() : 0) sản phẩm)</div>
+
+                    <div class="products-list">
+                        @if (items != null)
+                        {
+                            foreach (var item in items)
+                            {
+                                var itemTotal = item.SoLuong * item.BienTheSanPham.GiaBan;
+                                <div class="mini-product-item">
+                                    <img src="@item.BienTheSanPham.AnhBienThe" class="mini-img" />
+
+                                    <div class="mini-info">
+                                        <span class="mini-name">@item.BienTheSanPham.SanPham.TenSanPham</span>
+                                        <span class="mini-meta">SL: @item.SoLuong | @item.BienTheSanPham.DungTich ml</span>
+                                    </div>
+                                    <span class="mini-price">@itemTotal.ToString("N0")₫</span>
+                                </div>
+                            }
+                        }
+                    </div>
+
+                    <div class="total-row" style="margin-top: 20px;">
+                        <span>Tạm tính</span>
+                        <span>@tongTien.ToString("N0")₫</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Phí vận chuyển</span>
+                        <span style="color: green;">Miễn phí</span>
+                    </div>
+
+                    <div class="total-row final-total">
+                        <span>TỔNG CỘNG</span>
+                        <span>@tongTien.ToString("N0")₫</span>
+                    </div>
+
+                    <div style="color:red">
+                        @TempData["Error"]
+                    </div>
+
+                    <button type="submit" class="btn-place-order">
+                        XÁC NHẬN ĐẶT HÀNG
+                    </button>
+
+                    <div style="text-align:center; margin-top:15px; font-size:12px; color:#999;">
+                        <i class="fa fa-lock"></i> Thông tin của bạn được bảo mật tuyệt đối
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

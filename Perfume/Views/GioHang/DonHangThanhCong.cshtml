@@ -1,0 +1,154 @@
+﻿@model  Perfume.Models.DonHang
+@{
+    ViewBag.Title = "DonHangThanhCong";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .success-wrapper {
+        padding: 80px 0;
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        text-align: center;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    /* Vòng tròn icon check */
+    .success-icon-box {
+        width: 80px;
+        height: 80px;
+        background-color: #f0fdf4; /* Màu xanh siêu nhạt */
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 30px auto;
+        animation: popUp 0.5s ease-out;
+    }
+
+    .success-icon {
+        color: #22c55e; /* Màu xanh lá hiện đại */
+        font-size: 40px;
+    }
+
+    /* Tiêu đề */
+    .success-title {
+        font-size: 28px;
+        font-weight: bold;
+        margin-bottom: 15px;
+        color: #111;
+        letter-spacing: -0.5px;
+    }
+
+    /* Nội dung text */
+    .success-message {
+        color: #666;
+        font-size: 15px;
+        line-height: 1.6;
+        margin-bottom: 30px;
+    }
+
+    .order-ref {
+        font-weight: bold;
+        color: #000;
+        background: #f4f4f4;
+        padding: 5px 10px;
+        border-radius: 4px;
+        margin: 0 5px;
+    }
+
+    /* Các nút bấm */
+    .btn-group-custom {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .btn-home-black {
+        background-color: #000;
+        color: #fff;
+        padding: 12px 30px;
+        border-radius: 4px;
+        text-transform: uppercase;
+        font-weight: 600;
+        font-size: 13px;
+        text-decoration: none;
+        transition: all 0.3s;
+        border: 1px solid #000;
+    }
+
+        .btn-home-black:hover {
+            background-color: #333;
+            color: #fff;
+            text-decoration: none;
+        }
+
+    .btn-order-outline {
+        background-color: #fff;
+        color: #000;
+        padding: 12px 30px;
+        border-radius: 4px;
+        text-transform: uppercase;
+        font-weight: 600;
+        font-size: 13px;
+        text-decoration: none;
+        transition: all 0.3s;
+        border: 1px solid #ddd;
+    }
+
+        .btn-order-outline:hover {
+            border-color: #000;
+            text-decoration: none;
+            color: #000;
+        }
+
+    /* Hiệu ứng nảy nhẹ cho icon */
+    @@keyframes popUp {
+        0% {
+            transform: scale(0);
+            opacity: 0;
+        }
+
+        80% {
+            transform: scale(1.1);
+        }
+
+        100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+</style>
+
+<div class="container">
+    <div class="success-wrapper">
+        <div class="success-icon-box">
+            <i class="fa fa-check success-icon"></i>
+        </div>
+
+        <h2 class="success-title">Đặt hàng thành công!</h2>
+
+        <p class="success-message">
+            Cảm ơn bạn đã mua sắm tại <b>H E L I O S</b>.<br />
+            Đơn hàng <span class="order-ref">#@Model.MaDonHang</span> của bạn đang được xử lý.<br />
+            Chúng tôi đã gửi email xác nhận đến hộp thư của bạn.
+        </p>
+
+        <div class="btn-group-custom">
+            <a href="/TrangChu" class="btn-home-black">
+                <i class="fa fa-arrow-left" style="margin-right: 5px;"></i> Tiếp tục mua sắm
+            </a>
+
+            <a href="/GioHang/LichSuDonHang" class="btn-order-outline">
+                Xem đơn hàng
+            </a>
+        </div>
+
+        <div style="margin-top: 40px; font-size: 12px; color: #999;">
+            Cần hỗ trợ? Liên hệ hotline: <b style="color:#333">1900 xxxx</b>
+        </div>
+    </div>
+</div>
+
+

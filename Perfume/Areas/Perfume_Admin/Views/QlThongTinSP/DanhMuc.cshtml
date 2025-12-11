@@ -1,0 +1,228 @@
+﻿@{
+    ViewBag.Title = "Quản lý Danh Mục";
+    Layout = "~/Areas/Perfume_Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h3 class="mb-3">Quản lý Danh Mục</h3>
+
+<button class="btn btn-success mb-3" id="btnAdd">
+    <i class="fa fa-plus"></i> Thêm Danh Mục
+</button>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Mã Danh Mục</th>
+            <th>Tên Danh Mục</th>
+            <th>Mô tả</th>
+            <th style="width:150px">Chức năng</th>
+        </tr>
+    </thead>
+    <tbody id="tblDanhMuc"></tbody>
+</table>
+
+<!-- ======================= MODAL THÊM ======================= -->
+<div class="modal fade" id="modalAdd" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5>Thêm Danh Mục</h5>
+                <button class="close" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+
+            <div class="modal-body">
+                <label>Tên danh mục</label>
+                <input type="text" id="addTen" class="form-control">
+
+                <label>Mô tả</label>
+                <textarea id="addMoTa" class="form-control"></textarea>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="btnSaveAdd">Lưu</button>
+                <button class="btn btn-secondary" data-dismiss="modal">Hủy</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ======================= MODAL SỬA ======================= -->
+<div class="modal fade" id="modalEdit" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5>Sửa Danh Mục</h5>
+                <button class="close" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+
+            <div class="modal-body">
+
+                <input type="hidden" id="editId">
+
+                <label>Tên danh mục</label>
+                <input type="text" id="editTen" class="form-control">
+
+                <label>Mô tả</label>
+                <textarea id="editMoTa" class="form-control"></textarea>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-warning" id="btnSaveEdit">Lưu thay đổi</button>
+                <button class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ======================= MODAL XÓA ======================= -->
+<div class="modal fade" id="modalDelete" tabindex="-1">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5>Xóa Danh Mục</h5>
+                <button class="close" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+
+            <div class="modal-body">
+                Bạn có chắc muốn xóa <b id="delName"></b>?
+                <input type="hidden" id="delId">
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-danger" id="btnConfirmDelete">Xóa</button>
+                <button class="btn btn-secondary" data-dismiss="modal">Hủy</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section script {
+    <script>
+
+/*======================== LOAD DANH MỤC ========================*/
+function LoadDanhMuc() {
+
+    $.ajax({
+        url: '/Perfume_Admin/QlThongTinSP/DanhMucList',
+        type: 'GET',
+        success: function (res) {
+
+            $("#tblDanhMuc").empty();
+
+            $.each(res.ds, function (i, v) {
+
+                $("#tblDanhMuc").append(`
+                    <tr>
+                        <td>${v.MaDanhMuc}</td>
+                        <td>${v.TenDanhMuc}</td>
+                        <td>${v.MoTa ?? ""}</td>
+                        <td>
+                            <button class="btn btn-info btn-sm btnEdit"
+                                    data-id="${v.MaDanhMuc}">
+                                <i class="fa fa-edit"></i>
+                            </button>
+
+                            <button class="btn btn-danger btn-sm btnDelete"
+                                    data-id="${v.MaDanhMuc}" data-name="${v.TenDanhMuc}">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `);
+
+            });
+
+        }
+    });
+
+}
+
+$(document).ready(function () {
+    LoadDanhMuc();
+});
+
+/*======================== THÊM ========================*/
+$("#btnAdd").click(() => $("#modalAdd").modal("show"));
+
+$("#btnSaveAdd").click(function () {
+    $.post("/Perfume_Admin/QlThongTinSP/AddDanhMuc",
+        {
+            ten: $("#addTen").val(),
+            moTa: $("#addMoTa").val()
+        },
+        function (res) {
+            alert(res.msg);
+            if (res.code === 200) {
+                $("#modalAdd").modal("hide");
+                LoadDanhMuc();
+            }
+        }
+    );
+});
+
+/*======================== SỬA ========================*/
+$(document).on("click", ".btnEdit", function () {
+    let id = $(this).data("id");
+
+    $.ajax({
+        url: "/Perfume_Admin/QlThongTinSP/DetailDanhMuc",
+        type: "GET",
+        data: { id },
+        success: function (res) {
+            $("#editId").val(res.dm.MaDanhMuc);
+            $("#editTen").val(res.dm.TenDanhMuc);
+            $("#editMoTa").val(res.dm.MoTa);
+
+            $("#modalEdit").modal("show");
+        }
+    });
+
+});
+
+$("#btnSaveEdit").click(function () {
+
+    $.post("/Perfume_Admin/QlThongTinSP/UpdateDanhMuc", {
+        id: $("#editId").val(),
+        ten: $("#editTen").val(),
+        moTa: $("#editMoTa").val()
+    },
+    function (res) {
+        alert(res.msg);
+        if (res.code === 200) {
+            $("#modalEdit").modal("hide");
+            LoadDanhMuc();
+        }
+    });
+
+});
+
+/*======================== XÓA ========================*/
+$(document).on("click", ".btnDelete", function () {
+    $("#delId").val($(this).data("id"));
+    $("#delName").text($(this).data("name"));
+    $("#modalDelete").modal("show");
+});
+
+$("#btnConfirmDelete").click(function () {
+
+    $.post("/Perfume_Admin/QlThongTinSP/DeleteDanhMuc",
+        { id: $("#delId").val() },
+        function (res) {
+            alert(res.msg);
+            if (res.code === 200) {
+                $("#modalDelete").modal("hide");
+                LoadDanhMuc();
+            }
+        }
+    );
+
+});
+
+    </script>
+}

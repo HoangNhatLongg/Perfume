@@ -11,7 +11,7 @@
 </head>
 <body>
     @Html.Action("Navpartial", "TrangChu")
-    
+
     @RenderBody()
     <hr />
 
@@ -20,5 +20,30 @@
     @Scripts.Render("~/bundles/jquery")
     @Scripts.Render("~/bundles/bootstrap")
     @RenderSection("scripts", required: false)
+    <script>
+    $(document).ready(function () {
+        $("#searchToggle").click(function (e) {
+            e.preventDefault();
+            $("#searchDropdown").fadeToggle(200);
+            $("input[name='q']").focus();
+        });
+        // Hover mở dropdown 
+        $('.navbar-nav .dropdown').hover(
+            function () {
+                $(this).addClass('open');
+            },
+            function () {
+                $(this).removeClass('open');
+            }
+        );
+
+        // Ẩn khi click ra ngoài
+        $(document).click(function (e) {
+            if (!$(e.target).closest("#searchDropdown, #searchToggle").length) {
+                $("#searchDropdown").fadeOut(200);
+            }
+        });
+    });
+    </script>
 </body>
 </html>

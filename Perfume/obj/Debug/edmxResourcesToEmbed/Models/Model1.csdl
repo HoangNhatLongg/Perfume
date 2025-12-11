@@ -10,10 +10,11 @@
     <Property Name="NongDo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
     <Property Name="GiaBan" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
     <Property Name="SoLuongTon" Type="Int32" />
-    <Property Name="SKU" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
     <Property Name="NgayTao" Type="DateTime" Precision="3" />
     <NavigationProperty Name="SanPham" Relationship="Self.FK__BienTheSa__MaSan__2F10007B" FromRole="BienTheSanPham" ToRole="SanPham" />
     <NavigationProperty Name="ChiTietDonHangs" Relationship="Self.FK__ChiTietDo__MaBie__3D5E1FD2" FromRole="BienTheSanPham" ToRole="ChiTietDonHang" />
+    <Property Name="AnhBienThe" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="GioHangItems" Relationship="PerfumeModel.FK_GH_Item_BienThe" FromRole="BienTheSanPham" ToRole="GioHangItem" />
   </EntityType>
   <EntityType Name="ChiTietDonHang">
     <Key>
@@ -63,6 +64,9 @@
     <Property Name="PhuongThucThanhToan" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
     <NavigationProperty Name="ChiTietDonHangs" Relationship="Self.FK__ChiTietDo__MaDon__3C69FB99" FromRole="DonHang" ToRole="ChiTietDonHang" />
     <NavigationProperty Name="KhachHang" Relationship="Self.FK__DonHang__MaKhach__37A5467C" FromRole="DonHang" ToRole="KhachHang" />
+    <Property Name="TenNguoiNhanHang" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="SDTNhanHang" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="DaThanhToan" Type="Boolean" />
   </EntityType>
   <EntityType Name="HangNuocHoa">
     <Key>
@@ -87,6 +91,7 @@
     <NavigationProperty Name="DanhGias" Relationship="Self.FK__DanhGia__MaKhach__412EB0B6" FromRole="KhachHang" ToRole="DanhGia" />
     <NavigationProperty Name="DonHangs" Relationship="Self.FK__DonHang__MaKhach__37A5467C" FromRole="KhachHang" ToRole="DonHang" />
     <NavigationProperty Name="YeuThiches" Relationship="Self.FK__YeuThich__MaKhac__48CFD27E" FromRole="KhachHang" ToRole="YeuThich" />
+    <NavigationProperty Name="GioHangs" Relationship="PerfumeModel.FK_GioHang_User" FromRole="KhachHang" ToRole="GioHang" />
   </EntityType>
   <EntityType Name="SanPham">
     <Key>
@@ -303,6 +308,24 @@
       <End Role="NhomHuong" EntitySet="NhomHuongs" />
       <End Role="SanPham" EntitySet="SanPhams" />
     </AssociationSet>
+    <EntitySet Name="ADMINs" EntityType="PerfumeModel.ADMIN" />
+    <EntitySet Name="MENUs" EntityType="PerfumeModel.MENU" />
+    <EntitySet Name="TRANGTINs" EntityType="PerfumeModel.TRANGTIN" />
+    <EntitySet Name="GioHangs" EntityType="PerfumeModel.GioHang" />
+    <EntitySet Name="GioHangItems" EntityType="PerfumeModel.GioHangItem" />
+    <AssociationSet Name="FK_GH_Item_BienThe" Association="PerfumeModel.FK_GH_Item_BienThe">
+      <End Role="BienTheSanPham" EntitySet="BienTheSanPhams" />
+      <End Role="GioHangItem" EntitySet="GioHangItems" />
+    </AssociationSet>
+    <AssociationSet Name="FK_GH_Item_GioHang" Association="PerfumeModel.FK_GH_Item_GioHang">
+      <End Role="GioHang" EntitySet="GioHangs" />
+      <End Role="GioHangItem" EntitySet="GioHangItems" />
+    </AssociationSet>
+    <AssociationSet Name="FK_GioHang_User" Association="PerfumeModel.FK_GioHang_User">
+      <End Role="KhachHang" EntitySet="KhachHangs" />
+      <End Role="GioHang" EntitySet="GioHangs" />
+    </AssociationSet>
+    <EntitySet Name="Banners" EntityType="PerfumeModel.Banner" />
   </EntityContainer>
   <EntityType Name="NhomHuong">
     <Key>
@@ -326,4 +349,104 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
+  <EntityType Name="ADMIN">
+    <Key>
+      <PropertyRef Name="MaAD" />
+    </Key>
+    <Property Name="MaAD" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="HoTen" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="DienThoai" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="TenDN" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="MatKhau" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
+    <Property Name="Quyen" Type="Int32" />
+  </EntityType>
+  <EntityType Name="MENU">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MenuName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="MenuLink" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="ParentId" Type="Int32" />
+    <Property Name="OrderNumber" Type="Int32" />
+  </EntityType>
+  <EntityType Name="TRANGTIN">
+    <Key>
+      <PropertyRef Name="MaTT" />
+    </Key>
+    <Property Name="MaTT" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="TenTrang" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="NoiDung" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="NgayTao" Type="DateTime" Precision="0" />
+    <Property Name="MetaTitle" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="GioHang">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MaKhachHang" Type="Int32" Nullable="false" />
+    <Property Name="NgayTao" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="GioHangItems" Relationship="PerfumeModel.FK_GH_Item_GioHang" FromRole="GioHang" ToRole="GioHangItem" />
+    <NavigationProperty Name="KhachHang" Relationship="PerfumeModel.FK_GioHang_User" FromRole="GioHang" ToRole="KhachHang" />
+  </EntityType>
+  <EntityType Name="GioHangItem">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="GioHangId" Type="Int32" Nullable="false" />
+    <Property Name="MaBienThe" Type="Int32" Nullable="false" />
+    <Property Name="SoLuong" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="BienTheSanPham" Relationship="PerfumeModel.FK_GH_Item_BienThe" FromRole="GioHangItem" ToRole="BienTheSanPham" />
+    <NavigationProperty Name="GioHang" Relationship="PerfumeModel.FK_GH_Item_GioHang" FromRole="GioHangItem" ToRole="GioHang" />
+  </EntityType>
+  <Association Name="FK_GH_Item_BienThe">
+    <End Type="PerfumeModel.BienTheSanPham" Role="BienTheSanPham" Multiplicity="1" />
+    <End Type="PerfumeModel.GioHangItem" Role="GioHangItem" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="BienTheSanPham">
+        <PropertyRef Name="MaBienThe" />
+      </Principal>
+      <Dependent Role="GioHangItem">
+        <PropertyRef Name="MaBienThe" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_GH_Item_GioHang">
+    <End Type="PerfumeModel.GioHang" Role="GioHang" Multiplicity="1" />
+    <End Type="PerfumeModel.GioHangItem" Role="GioHangItem" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="GioHang">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="GioHangItem">
+        <PropertyRef Name="GioHangId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_GioHang_User">
+    <End Type="PerfumeModel.KhachHang" Role="KhachHang" Multiplicity="1" />
+    <End Type="PerfumeModel.GioHang" Role="GioHang" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="KhachHang">
+        <PropertyRef Name="MaKhachHang" />
+      </Principal>
+      <Dependent Role="GioHang">
+        <PropertyRef Name="MaKhachHang" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="Banner">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Title" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="Subtitle" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+    <Property Name="ImageBanner" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="Position" Type="Int32" Nullable="false" />
+    <Property Name="NgayTao" Type="DateTime" Precision="3" />
+  </EntityType>
 </Schema>

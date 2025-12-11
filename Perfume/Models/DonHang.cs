@@ -26,6 +26,9 @@ namespace Perfume.Models
         public string TrangThai { get; set; }
         public string DiaChiGiaoHang { get; set; }
         public string PhuongThucThanhToan { get; set; }
+        public string TenNguoiNhanHang { get; set; }
+        public string SDTNhanHang { get; set; }
+        public Nullable<bool> DaThanhToan { get; set; }
     
         public virtual ICollection<ChiTietDonHang> ChiTietDonHangs { get; set; }
         public virtual KhachHang KhachHang { get; set; }

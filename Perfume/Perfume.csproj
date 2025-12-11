@@ -49,6 +49,12 @@
       <HintPath>..\packages\EntityFramework.5.0.0\lib\net45\EntityFramework.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
+    <Reference Include="PagedList, Version=1.17.0.0, Culture=neutral, PublicKeyToken=abbb863e9397c5e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\PagedList.1.17.0.0\lib\net40\PagedList.dll</HintPath>
+    </Reference>
+    <Reference Include="PagedList.Mvc, Version=4.5.0.0, Culture=neutral, PublicKeyToken=abbb863e9397c5e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\PagedList.Mvc.4.5.0.0\lib\net40\PagedList.Mvc.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Data.Entity" />
@@ -126,12 +132,30 @@
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Areas\Perfume_Admin\Controllers\Admin_HomeController.cs" />
+    <Compile Include="Areas\Perfume_Admin\Controllers\BaseAdminController.cs" />
+    <Compile Include="Areas\Perfume_Admin\Controllers\QlSanPhamController.cs" />
+    <Compile Include="Areas\Perfume_Admin\Controllers\QlThongTinSPController.cs" />
+    <Compile Include="Areas\Perfume_Admin\Controllers\QuanLyBannerController.cs" />
+    <Compile Include="Areas\Perfume_Admin\Controllers\QuanLyDonHangController.cs" />
+    <Compile Include="Areas\Perfume_Admin\Controllers\QuanLyKhachHangController.cs" />
+    <Compile Include="Areas\Perfume_Admin\Controllers\QuanLyMENUController.cs" />
+    <Compile Include="Areas\Perfume_Admin\Controllers\ThongKeController.cs" />
+    <Compile Include="Areas\Perfume_Admin\Perfume_AdminAreaRegistration.cs" />
     <Compile Include="Controllers\GioHangController.cs" />
     <Compile Include="Controllers\SanPhamController.cs" />
     <Compile Include="Controllers\TrangChuController.cs" />
     <Compile Include="Controllers\UserController.cs" />
+    <Compile Include="Controllers\YeuThichController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\MailHelper.cs" />
+    <Compile Include="Models\ADMIN.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Banner.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\BienTheSanPham.cs">
       <DependentUpon>Model1.tt</DependentUpon>
@@ -149,6 +173,12 @@
     <Compile Include="Models\DonHang.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\GioHang.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\GioHangItem.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\HangNuocHoa.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -158,6 +188,9 @@
     <Compile Include="Models\KhachHangVM.cs" />
     <Compile Include="Models\MaHoa.cs" />
     <Compile Include="Models\Mail.cs" />
+    <Compile Include="Models\MENU.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\Model1.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -176,16 +209,27 @@
     <Compile Include="Models\NhomHuong.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\ReviewVM.cs" />
     <Compile Include="Models\SanPham.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\SanPhamVM.cs" />
+    <Compile Include="Models\ThanhToanVM.cs" />
+    <Compile Include="Models\ThongKeDoanhThuVM.cs" />
+    <Compile Include="Models\TRANGTIN.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\YeuThich.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="PayCompare.cs" />
+    <Compile Include="PayLib.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\CartService.cs" />
+    <Compile Include="Util.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Content\Admin.css" />
     <Content Include="Content\bootstrap-grid.css" />
     <Content Include="Content\bootstrap-grid.min.css" />
     <Content Include="Content\bootstrap-grid.rtl.css" />
@@ -202,6 +246,7 @@
     <Content Include="Content\bootstrap.min.css" />
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\PagedList.css" />
     <Content Include="Content\style.css" />
     <Content Include="favicon.ico" />
     <Content Include="fonts\glyphicons-halflings-regular.svg" />
@@ -210,15 +255,71 @@
     <Content Include="Images\Aromatic.jpeg" />
     <Content Include="Images\banner.png" />
     <Content Include="Images\banner2.png" />
+    <Content Include="Images\Banner\639005766314685342.png" />
+    <Content Include="Images\Banner\639005767194547658.png" />
+    <Content Include="Images\BienThe\104e375b-c048-4365-958b-d0d203f359bd.jpg" />
+    <Content Include="Images\BienThe\13a675b3-b77c-4bb0-a5c1-402203c683fb.jpg" />
+    <Content Include="Images\BienThe\18baa445-0c97-43bc-8306-1763a0f962e1.jpg" />
+    <Content Include="Images\BienThe\19ddf505-51f5-435d-aacb-6f9b63ea5b29.avif" />
+    <Content Include="Images\BienThe\2bb1c09d-f979-4cb7-b5aa-a2d12b2b9b5c.avif" />
+    <Content Include="Images\BienThe\2f4089db-ccb5-4b64-a3ce-e33f48d90000.jpg" />
+    <Content Include="Images\BienThe\3fd585e7-ba73-4ea4-b88c-e64f5b145b0f.jpg" />
+    <Content Include="Images\BienThe\70365049-229e-4b90-bfd1-429b898a40cd.jpg" />
+    <Content Include="Images\BienThe\779bcb1f-cb21-4008-8422-75945550badd.jpg" />
+    <Content Include="Images\BienThe\818a22c8-044b-4518-8cf7-0818db00daea.jpg" />
+    <Content Include="Images\BienThe\95a1578c-2cd3-4308-906e-6ef3646ca795.jpg" />
+    <Content Include="Images\BienThe\a43d4be0-4deb-43ed-879c-ad6e356aa799.jpg" />
+    <Content Include="Images\BienThe\a4b01288-94ba-4e00-8558-ff30e3f74513.jpg" />
+    <Content Include="Images\BienThe\b0b821c2-88cd-4ce8-b744-04fe1f950131.jpg" />
+    <Content Include="Images\BienThe\b42a29f9-dd03-4546-b857-d13b43303bcd.png" />
+    <Content Include="Images\BienThe\b617547a-6afd-4766-b9ad-1505411aaf04.png" />
+    <Content Include="Images\BienThe\b91c765d-a719-46f1-8eba-5affc967095b.jpg" />
+    <Content Include="Images\BienThe\d145bb04-2c58-404b-be57-ed5e399db4fd.jpg" />
+    <Content Include="Images\BienThe\e5072731-abeb-4d24-9c19-11f8fedde4b6.png" />
+    <Content Include="Images\BienThe\e9e78f57-72b1-40d8-88a5-4ef563dc4ad5.png" />
+    <Content Include="Images\BienThe\f560e5d9-683b-4484-a663-e6c191604b70.jpg" />
+    <Content Include="Images\BienThe\fbab82e9-e1e8-46ff-8364-2d5599d6915b.jpg" />
+    <Content Include="Images\BleuChanel.jpg" />
+    <Content Include="Images\bleu_de_chanel.jpg" />
     <Content Include="Images\Chanel Coco Mademoiselle.jpeg" />
     <Content Include="Images\Dior Sauvage Elixir.jpeg" />
     <Content Include="Images\Florial.jpeg" />
     <Content Include="Images\Fruity.jpeg" />
     <Content Include="Images\Gourmand.jpeg" />
     <Content Include="Images\logo.jpg" />
+    <Content Include="Images\Logo\1e1c1a04-43b3-4792-ab9d-822db57c2f6b.png" />
+    <Content Include="Images\Logo\52a51e48-997f-433e-9272-59f425912d57.png" />
+    <Content Include="Images\Logo\614c34bb-9c6e-42f8-afd8-e38cc19f3406.png" />
+    <Content Include="Images\Logo\76cd3e95-a473-41a7-86b8-537e2b953074.png" />
+    <Content Include="Images\Logo\81e1aa7c-e473-462e-9d52-5777990bffcd.avif" />
+    <Content Include="Images\Logo\a1c7ef2a-8c06-4246-8ec0-3ac2aab851f4.jpg" />
+    <Content Include="Images\Logo\be75c23e-a876-49b6-9144-b36b88aae3ba.png" />
+    <Content Include="Images\NhomHuong\3fc6bb2f-31c0-454f-bab3-b218865b69ff.jpeg" />
+    <Content Include="Images\NhomHuong\4c37c9f4-12b1-4cb5-8e7c-fe1df497c7f9.jpeg" />
+    <Content Include="Images\NhomHuong\5567e511-c71d-4769-97e3-62bf3fa2b61a.jpeg" />
+    <Content Include="Images\NhomHuong\959c57e3-a1e6-4597-9fcf-a77ca137ca7e.jpeg" />
+    <Content Include="Images\NhomHuong\96e78e90-88ff-4a2d-8f6e-4c63945b92b1.jpeg" />
+    <Content Include="Images\NhomHuong\b6928148-f810-4478-8568-ad45d8f7f1ed.jpeg" />
+    <Content Include="Images\NhomHuong\ba49a8b5-9e3a-42d4-8cf2-c365eff32cf8.jpg" />
+    <Content Include="Images\NhomHuong\e8645cbb-d839-49c5-ac9c-7424e4c0cfac.jpeg" />
+    <Content Include="Images\NhomHuong\f749702a-fdb1-4568-8e44-1fa9195fc6cd.jpeg" />
     <Content Include="Images\Perfume.png" />
     <Content Include="Images\Perfumelogo.png" />
     <Content Include="Images\PhuongDong.jpeg" />
+    <Content Include="Images\SanPham\04dc664d-b408-44ea-8ae5-5c06b99059af.png" />
+    <Content Include="Images\SanPham\0d878e7d-6c60-468c-8f49-2da7db7a0f63.avif" />
+    <Content Include="Images\SanPham\1679d724-de26-4ccb-81fd-19b83f95b43a.avif" />
+    <Content Include="Images\SanPham\1c67d0e1-83aa-4cff-a0ef-f9cff74f6dbe.avif" />
+    <Content Include="Images\SanPham\278c615c-05a1-47d3-ab8e-00c3b18de5c0.png" />
+    <Content Include="Images\SanPham\38ed6cfe-56d1-4e04-b91e-b9471354f9d0.avif" />
+    <Content Include="Images\SanPham\4ff358f8-d53f-49ff-b271-e998f001130f.avif" />
+    <Content Include="Images\SanPham\6bf70d6c-49c8-4765-9ef0-374c6abe3afb.avif" />
+    <Content Include="Images\SanPham\80f6f816-a98f-4c39-8d87-b9ad534725c0.jpg" />
+    <Content Include="Images\SanPham\98d2fb15-2c1c-45ca-b664-46ab19178c79.jpg" />
+    <Content Include="Images\SanPham\b4cfb67e-988a-442f-9091-3ae5e81f95fb.png" />
+    <Content Include="Images\SanPham\bleu_de_chanel.jpg" />
+    <Content Include="Images\SanPham\dfe020c3-22a2-459a-a3c6-259d6cc53bbb.jpg" />
+    <Content Include="Images\Tom Ford Oud Wood.webp" />
     <Content Include="Images\Woody.jpeg" />
     <Content Include="Images\YSLBlackOpium.jpeg" />
     <Content Include="Models\Model1.Context.tt">
@@ -246,7 +347,21 @@
     <Content Include="Models\Model1.edmx.diagram">
       <DependentUpon>Model1.edmx</DependentUpon>
     </Content>
-    <Content Include="Images\Tom Ford Oud Wood.webp" />
+    <Content Include="Areas\Perfume_Admin\Views\web.config" />
+    <Content Include="Areas\Perfume_Admin\Views\Shared\_Layout.cshtml" />
+    <Content Include="Areas\Perfume_Admin\Views\Admin_Home\Login.cshtml" />
+    <Content Include="Areas\Perfume_Admin\Views\QlSanPham\Index.cshtml" />
+    <Content Include="Areas\Perfume_Admin\Views\QlThongTinSP\Hang.cshtml" />
+    <Content Include="Areas\Perfume_Admin\Views\QlThongTinSP\DanhMuc.cshtml" />
+    <Content Include="Areas\Perfume_Admin\Views\QlThongTinSP\NhomHuong.cshtml" />
+    <Content Include="Areas\Perfume_Admin\Views\QuanLyMENU\Index.cshtml" />
+    <Content Include="Areas\Perfume_Admin\Views\QuanLyDonHang\Index.cshtml" />
+    <Content Include="Areas\Perfume_Admin\Views\QuanLyDonHang\XemChiTiet.cshtml" />
+    <Content Include="Areas\Perfume_Admin\Views\QuanLyKhachHang\Index.cshtml" />
+    <Content Include="Areas\Perfume_Admin\Views\ThongKe\Index.cshtml" />
+    <Content Include="Areas\Perfume_Admin\Views\QuanLyBanner\Index.cshtml" />
+    <Content Include="Areas\Perfume_Admin\Views\QuanLyBanner\Edit.cshtml" />
+    <Content Include="Areas\Perfume_Admin\Views\QuanLyBanner\Create.cshtml" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
@@ -280,10 +395,28 @@
     <Content Include="Views\SanPham\SanPhamTheoNhomHuong.cshtml" />
     <Content Include="Views\TrangChu\FooterPartial.cshtml" />
     <Content Include="Views\SanPham\_NhomHuongPartial.cshtml" />
+    <Content Include="Views\TrangChu\LoadChildMenu.cshtml" />
+    <Content Include="Views\GioHang\XemGioHang.cshtml" />
+    <Content Include="Views\SanPham\ChiTietSanPham.cshtml" />
+    <Content Include="Views\GioHang\ThanhToan.cshtml" />
+    <Content Include="Views\GioHang\DonHangThanhCong.cshtml" />
+    <Content Include="Views\GioHang\LichSuDonHang.cshtml" />
+    <Content Include="Views\GioHang\ChiTietDonHang.cshtml" />
+    <Content Include="Views\GioHang\PaymentConfirm.cshtml" />
+    <Content Include="Views\SanPham\SanPhamTheoDanhMuc.cshtml" />
+    <Content Include="Views\SanPham\SanPhamTheoHang.cshtml" />
+    <Content Include="Views\SanPham\DanhSachSanPhamPartial.cshtml" />
     <Content Include="Views\SanPham\DanhSachSanPham.cshtml" />
+    <Content Include="Views\SanPham\SanPhamBanChay.cshtml" />
+    <Content Include="Views\SanPham\SanPhamBanChayPartial.cshtml" />
+    <Content Include="Views\TrangChu\Banner1.cshtml" />
+    <Content Include="Views\TrangChu\Banner2.cshtml" />
+    <Content Include="Views\YeuThich\SanPhamYeuThich.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="Areas\Perfume_Admin\Data\" />
+    <Folder Include="Areas\Perfume_Admin\Views\BaseAdmin\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\bootstrap.rtl.min.css.map" />

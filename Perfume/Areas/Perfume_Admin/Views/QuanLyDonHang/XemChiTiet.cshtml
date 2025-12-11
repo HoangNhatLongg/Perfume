@@ -1,0 +1,43 @@
+﻿@model Perfume.Models.DonHang
+@{
+    ViewBag.Title = "XemChiTiet";
+    Layout = "~/Areas/Perfume_Admin/Views/Shared/_Layout.cshtml";
+}
+
+
+<a href="@Url.Action("Index", "QuanLyDonHang")" class="btn btn-default"><i class="fa fa-arrow-left" aria-hidden="true"></i> Quay lại trang quản lý</a>
+<h3>Đơn hàng #@Model.MaDonHang</h3>
+
+<p><b>Người nhận:</b> @Model.TenNguoiNhanHang</p>
+<p><b>Điện thoại:</b> @Model.SDTNhanHang</p>
+<p><b>Địa chỉ:</b> @Model.DiaChiGiaoHang</p>
+<p><b>Ngày đặt:</b> @Model.NgayDatHang</p>
+<p><b>Thanh toán:</b> @(Model.DaThanhToan == true ? "Đã thanh toán" : "Chưa thanh toán")</p>
+<p><b>Trạng thái:</b> @Model.TrangThai</p>
+
+<h4>SẢN PHẨM TRONG ĐƠN</h4>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Sản phẩm</th>
+            <th>SL</th>
+            <th>Giá</th>
+            <th>Tổng</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model.ChiTietDonHangs)
+        {
+            <tr>
+                <td>@item.BienTheSanPham.SanPham.TenSanPham</td>
+                <td>@item.SoLuong</td>
+                <td>@string.Format("{0:N0} ₫", item.Gia)</td>
+                <td>@string.Format("{0:N0} ₫", item.Gia * item.SoLuong)</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+

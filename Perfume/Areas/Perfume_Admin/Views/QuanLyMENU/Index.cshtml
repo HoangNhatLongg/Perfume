@@ -1,0 +1,222 @@
+﻿
+@{
+    ViewBag.Title = "Quản lý MENU";
+    Layout = "~/Areas/Perfume_Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h3 class="mb-3">Quản lý MENU</h3>
+
+<button class="btn btn-success mb-3" id="btnAdd">
+    <i class="fa fa-plus"></i> Thêm Menu
+</button>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Tên Menu</th>
+            <th>Link</th>
+            <th>Menu Cha</th>
+            <th>Thứ tự</th>
+            <th style="width:140px">Chức năng</th>
+        </tr>
+    </thead>
+    <tbody id="tblMenu"></tbody>
+</table>
+
+<!-- Modal ADD + EDIT -->
+<div class="modal fade" id="modalMenu">
+    <div class="modal-dialog modal-md modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitle">Thêm Menu</h5>
+                <button class="close" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+
+            <div class="modal-body">
+                <input type="hidden" id="menuId">
+
+                <label>Tên menu</label>
+                <input type="text" id="menuName" class="form-control">
+
+                <label>Link</label>
+                <input type="text" id="menuLink" class="form-control">
+
+                <label>Menu cha</label>
+                <select id="menuParent" class="form-control"></select>
+
+                <label>Thứ tự</label>
+                <input type="number" id="menuOrder" class="form-control">
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="btnSaveMenu">Lưu</button>
+                <button class="btn btn-secondary" data-dismiss="modal">Hủy</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Modal DELETE -->
+<div class="modal fade" id="modalDelete">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5>Xóa menu</h5>
+                <button class="close" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+
+            <div class="modal-body">
+                Bạn có chắc muốn xóa <b id="deleteName"></b>?
+                <input type="hidden" id="deleteId">
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-danger" id="btnConfirmDelete">Xóa</button>
+                <button class="btn btn-secondary" data-dismiss="modal">Hủy</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section script {
+    <script>
+
+function LoadMenu() {
+    $.ajax({
+        url: '/Perfume_Admin/QuanLyMENU/DsMenu',
+        type: 'GET',
+        success: function (res) {
+            $("#tblMenu").empty();
+
+            $.each(res.ds, function (i, m) {
+
+                $("#tblMenu").append(`
+                    <tr>
+                        <td>${m.MenuName}</td>
+                        <td>${m.MenuLink}</td>
+                        <td>${m.ParentName || ""}</td>
+                        <td>${m.OrderNumber}</td>
+                        <td>
+                            <button class="btn btn-info btn-sm btnEdit" data-id="${m.Id}">
+                                <i class="fa fa-edit"></i>
+                            </button>
+                            <button class="btn btn-danger btn-sm btnDelete"
+                                data-id="${m.Id}" data-name="${m.MenuName}">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `);
+
+            });
+        }
+    });
+}
+
+$(document).ready(function () {
+    LoadMenu();
+    LoadParent();
+});
+
+
+/* ================= LOADING MENU CHA ================= */
+function LoadParent() {
+    $.get('/Perfume_Admin/QuanLyMENU/DsParent', function (res) {
+        let sel = $("#menuParent");
+        sel.empty();
+        sel.append('<option value="0">-- Không có --</option>');
+
+        $.each(res.ds, (i, p) => {
+            sel.append(`<option value="${p.Id}">${p.MenuName}</option>`);
+        });
+    });
+}
+
+/* ================= THÊM ================= */
+$("#btnAdd").click(function () {
+    $("#menuId").val("");
+    $("#menuName").val("");
+    $("#menuLink").val("");
+    $("#menuOrder").val("1");
+    $("#modalTitle").text("Thêm Menu");
+    $("#modalMenu").modal("show");
+});
+
+/* ================= LƯU ================= */
+$("#btnSaveMenu").click(function () {
+
+    let id = $("#menuId").val();
+
+    let data = {
+        id,
+        name: $("#menuName").val(),
+        link: $("#menuLink").val(),
+        parentId: $("#menuParent").val(),
+        orderNumber: $("#menuOrder").val()
+    };
+
+    let url = id == "" ?
+        '/Perfume_Admin/QuanLyMENU/Add' :
+        '/Perfume_Admin/QuanLyMENU/Update';
+
+    $.post(url, data, function (res) {
+        alert(res.msg);
+        if (res.code === 200) {
+            $("#modalMenu").modal("hide");
+            LoadMenu();
+        }
+    });
+});
+
+/* ================= EDIT ================= */
+$(document).on("click", ".btnEdit", function () {
+
+    let id = $(this).data("id");
+
+    $.get('/Perfume_Admin/QuanLyMENU/Detail', { id }, function (res) {
+        if (res.code === 200) {
+            let m = res.menu;
+
+            $("#menuId").val(m.Id);
+            $("#menuName").val(m.MenuName);
+            $("#menuLink").val(m.MenuLink);
+            $("#menuParent").val(m.ParentId);
+            $("#menuOrder").val(m.OrderNumber);
+
+            $("#modalTitle").text("Sửa Menu");
+            $("#modalMenu").modal("show");
+        }
+    });
+
+});
+
+/* ================= DELETE ================= */
+$(document).on("click", ".btnDelete", function () {
+
+    $("#deleteId").val($(this).data("id"));
+    $("#deleteName").text($(this).data("name"));
+
+    $("#modalDelete").modal("show");
+});
+
+$("#btnConfirmDelete").click(function () {
+
+    $.post('/Perfume_Admin/QuanLyMENU/Delete', {
+        id: $("#deleteId").val()
+    }, function (res) {
+        alert(res.msg);
+        if (res.code === 200) {
+            $("#modalDelete").modal("hide");
+            LoadMenu();
+        }
+    });
+
+});
+
+    </script>
+}
+

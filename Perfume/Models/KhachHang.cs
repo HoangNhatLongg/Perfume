@@ -19,6 +19,7 @@ namespace Perfume.Models
             this.DanhGias = new HashSet<DanhGia>();
             this.DonHangs = new HashSet<DonHang>();
             this.YeuThiches = new HashSet<YeuThich>();
+            this.GioHangs = new HashSet<GioHang>();
         }
     
         public int MaKhachHang { get; set; }
@@ -31,5 +32,6 @@ namespace Perfume.Models
         public virtual ICollection<DanhGia> DanhGias { get; set; }
         public virtual ICollection<DonHang> DonHangs { get; set; }
         public virtual ICollection<YeuThich> YeuThiches { get; set; }
+        public virtual ICollection<GioHang> GioHangs { get; set; }
     }
 }

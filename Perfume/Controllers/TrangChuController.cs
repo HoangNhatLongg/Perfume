@@ -28,14 +28,57 @@ namespace Perfume.Controllers
 
             return View(sanPhams);
         }
+        
         public ActionResult Navpartial()
         {
-            return PartialView();
+            List<MENU> lst =db.MENUs.Where(m => m.ParentId == null).ToList();
+            int[] a = new int[lst.Count()];
+            for (int i = 0; i < lst.Count; i++)
+            {
+                int id = lst[i].Id;
+                List<MENU> l = db.MENUs.Where(m => m.ParentId == id).ToList();
+
+                int k = l.Count();
+                a[i] = k;
+            }
+            ViewBag.lst = a;
+
+            return PartialView(lst);
+        }
+        [ChildActionOnly]
+        public ActionResult LoadChildMenu(int parentId)
+        {
+            List<MENU> lst = new List<MENU>();
+            lst = db.MENUs.Where(m => m.ParentId == parentId).OrderBy(m => m.OrderNumber).ToList();
+            ViewBag.Count = lst.Count();
+            int[] a = new int[lst.Count()];
+            for (int i = 0; i < lst.Count; i++)
+            {
+                int id = lst[i].Id;
+                List<MENU> l = db.MENUs.Where(m => m.ParentId == id).ToList();
+                int k = l.Count();
+                a[i] = k;
+
+            }
+            ViewBag.lst = a;
+            return PartialView("LoadChildMenu", lst);
         }
 
         public ActionResult BannerPartial()
         {
             return PartialView();
+        }
+
+        public ActionResult Banner1()
+        {
+            var banner = db.Banners.FirstOrDefault(x => x.IsActive ==true && x.Position == 1);
+            return PartialView(banner);
+        }
+
+        public ActionResult Banner2()
+        {
+            var banner = db.Banners.FirstOrDefault(x => x.IsActive == true && x.Position == 2);
+            return PartialView(banner);
         }
 
         public ActionResult FooterPartial()

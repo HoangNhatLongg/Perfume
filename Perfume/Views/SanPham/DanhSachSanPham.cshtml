@@ -1,127 +1,188 @@
-﻿@model IEnumerable<Perfume.Models.SanPhamVM>
+﻿@model IPagedList<Perfume.Models.SanPhamVM>
+@using PagedList.Mvc
+@using PagedList
 @{
-    ViewBag.Title = "DanhSachSanPham";
+    ViewBag.Title = "Danh sách sản phẩm";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
-
-
-
-<div class="row product-list">
-
-    @foreach (var item in Model)
-    {
-        var sp = item.SanPham;
-        var bt = item.BienThe;
-        var soDanhGia = item.SoDanhGia;
-        var rating = item.DiemTrungBinh;
-
-        <div class="col-md-3 col-sm-6 product-item">
-
-            <div class="product-card">
-
-                <!-- Giảm giá -->
-                <div class="discount-tag">
-                    -15%
-                </div>
-
-                <!-- Ảnh -->
-                <div class="product-image">
-                    <img src="@Url.Content("~/Images/" + sp.Anh)" alt="@sp.TenSanPham" />
-                </div>
-
-                <!-- Tên -->
-                <h4 class="product-name">@sp.TenSanPham</h4>
-
-                <!-- Rating -->
-                <div class="product-rating">
-                    @for (int i = 1; i <= 5; i++)
-                    {
-                        if (i <= rating)
-                        {
-                            <i class="fa fa-star checked"></i>
-                        }
-                        else
-                        {
-                            <i class="fa fa-star"></i>
-                        }
-                    }
-                    <span>(@soDanhGia)</span>
-                </div>
-
-                <!-- Giá -->
-                <div class="product-price">
-                    <span class="price">@bt.GiaBan.ToString("N0") ₫</span>
-                    <span class="old-price">390,000₫</span>
-                </div>
-
-                <!-- Thông số biến thể -->
-                <div class="product-meta">
-                    <div>
-                        <i class="fa fa-wine-bottle"></i> @bt.DungTich ml
-                    </div>
-                    <div>
-                        <i class="fa fa-clock"></i> Lưu hương: @sp.DoLuuHuong
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-    }
-
-</div>
-
 <style>
-    .product-card {
-        border: none;
-        padding: 10px;
+    .category-page {
+        padding: 50px 0;
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        color: #333;
+    }
+
+    .cat-header {
         text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .cat-title {
+        font-size: 28px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+    }
+
+    .cat-subtitle {
+        font-size: 14px;
+        color: #777;
+        font-style: italic;
+    }
+
+    .product-card {
+        margin-bottom: 30px;
+        transition: all 0.3s ease;
+        text-decoration: none !important;
+        display: block;
+    }
+
+    .product-img-wrap {
         position: relative;
-    }
-
-    .product-image img {
+        overflow: hidden;
+        background: #f9f9f9;
+        padding-top: 120%;
         width: 100%;
-        border-radius: 5px;
     }
 
-    .discount-tag {
-        background: black;
-        color: white;
-        padding: 4px 8px;
-        font-size: 13px;
+    .product-img {
         position: absolute;
-        top: 10px;
-        left: 10px;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .product-card:hover .product-img {
+        transform: scale(1.05);
+    }
+
+    .product-info {
+        padding-top: 15px;
+        text-align: center;
+    }
+
+    .product-brand {
+        font-size: 11px;
+        text-transform: uppercase;
+        color: #999;
+        margin-bottom: 5px;
+        letter-spacing: 1px;
     }
 
     .product-name {
-        margin-top: 10px;
-        font-size: 16px;
-        font-weight: bold;
-    }
-
-    .product-rating .checked {
-        color: gold;
-    }
-
-    .product-price .price {
-        color: #000;
-        font-weight: bold;
-        font-size: 16px;
-    }
-
-    .product-price .old-price {
-        margin-left: 5px;
-        text-decoration: line-through;
-        color: gray;
         font-size: 14px;
+        font-weight: 600;
+        color: #000;
+        margin: 0 0 5px;
+        text-transform: uppercase;
     }
 
-    .product-meta {
-        font-size: 13px;
-        margin-top: 10px;
+    .product-price {
+        font-size: 14px;
         color: #333;
+        font-weight: 500;
     }
 </style>
 
 
+<section class="container category-page">
+
+    <div class="cat-header">
+        <h2 class="cat-title">SẢN PHẨM MỚI</h2>
+        <div class="cat-subtitle">Khám phá bộ sưu tập mùi hương độc đáo</div>
+    </div>
+    @using (Html.BeginForm("DanhSachSanPham", "SanPham", FormMethod.Get))
+    {
+        <input type="hidden" name="page" value="1" />
+
+        <div class="row">
+
+            <div class="col-md-3">
+                Từ khóa:
+                <input type="text" name="keyword" value="@ViewBag.keyword" class="form-control" />
+            </div>
+
+            <div class="col-md-3">
+                Danh mục:
+                @Html.DropDownList("maDanhMuc", (SelectList)ViewBag.DanhMucList,
+                "-- Chọn --", new { @class = "form-control" })
+            </div>
+
+            <div class="col-md-3">
+                Nhóm hương:
+                @Html.DropDownList("maNhomHuong", (SelectList)ViewBag.NhomHuongList,
+                "-- Chọn --", new { @class = "form-control" })
+            </div>
+
+            <div class="col-md-3">
+                Hãng:
+                @Html.DropDownList("maHang", (SelectList)ViewBag.HangList,
+                "-- Chọn --", new { @class = "form-control" })
+            </div>
+
+        </div>
+
+        <br />
+
+        <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+    }
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            var sp = item.SanPham;
+            var bt = item.BienThe; // biến thể đầu tiên đã truyền từ controller
+
+            decimal giaBan = bt?.GiaBan ?? 0;
+
+            <div class="col-xs-6 col-sm-6 col-md-3">
+                <a href="@Url.Action("ChiTietSanPham", "SanPham", new { id = sp.MaSanPham })" class="product-card">
+
+                    <div class="product-img-wrap">
+                        <img src="@sp.Anh" class="product-img" alt="@sp.TenSanPham" />
+                    </div>
+
+                    <div class="product-info">
+
+                        @if (sp.HangNuocHoa != null)
+                        {
+                            <div class="product-brand">@sp.HangNuocHoa.TenHang</div>
+                        }
+
+                        <h3 class="product-name">@sp.TenSanPham</h3>
+
+                        <div class="product-price">
+                            @if (giaBan > 0)
+                            {
+                                <span>@giaBan.ToString("N0")₫</span>
+                            }
+                            else
+                            {
+                                <span style="font-size:12px; color:#888">Đang cập nhật</span>
+                            }
+                        </div>
+
+                    </div>
+
+                </a>
+            </div>
+        }
+    </div>
+    <div class="text-center" style="margin-top:20px">
+        @Html.PagedListPager(
+            Model,
+            page => Url.Action("DanhSachSanPham", new
+            {
+                page = page,
+                keyword = ViewBag.keyword,
+                maDanhMuc = ViewBag.maDanhMuc,
+                maNhomHuong = ViewBag.maNhomHuong,
+                maHang = ViewBag.maHang
+            })
+        )
+    </div>
+
+</section>

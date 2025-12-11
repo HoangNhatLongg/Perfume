@@ -11,5 +11,6 @@ namespace Perfume.Models
         public BienTheSanPham BienThe { get; set; }
         public int SoDanhGia { get; set; }
         public double DiemTrungBinh { get; set; }
+        public int TongDaBan { get; set; }
     }
 }

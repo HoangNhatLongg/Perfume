@@ -1,0 +1,35 @@
+﻿@model List<Perfume.Models.Banner>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Perfume_Admin/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<h2>Quản lý banner</h2>
+
+<a href="@Url.Action("Create", "QuanLyBanner")" class="btn btn-success">Thêm banner</a>
+<table class="table table-bordered">
+    <tr>
+        <th>Banner</th>
+        <th>Tiêu đề</th>
+        <th>Hiển thị</th>
+        <th>Vị trí</th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td><img src="@item.ImageBanner" width="200" /></td>
+            <td>@item.Title</td>
+            <td>@(item.IsActive ? "Hiển thị" : "Ẩn")</td>
+            <td>@item.Position</td>
+            <td>
+                <a href="@Url.Action("Edit", new { id = item.Id })" class="btn btn-primary">Sửa</a>
+            </td>
+        </tr>
+    }
+</table>
+
+

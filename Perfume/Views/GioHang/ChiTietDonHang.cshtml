@@ -1,0 +1,249 @@
+﻿@model Perfume.Models.DonHang
+
+@{
+    ViewBag.Title = "Chi Tiết Đơn Hàng #" + Model.MaDonHang;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .order-detail-container {
+        padding: 50px 0;
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        color: #333;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    /* Header đơn hàng */
+    .order-header {
+        border-bottom: 2px solid #000;
+        padding-bottom: 20px;
+        margin-bottom: 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+    }
+
+    .order-title {
+        font-size: 24px;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin: 0;
+    }
+
+    .order-date {
+        font-size: 13px;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Khung thông tin */
+    .info-box {
+        background: #fafafa;
+        padding: 20px;
+        border-radius: 4px;
+        margin-bottom: 30px;
+    }
+
+    .info-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        color: #888;
+        font-weight: 700;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .info-content {
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.5;
+    }
+
+    /* Bảng sản phẩm */
+    .table-detail th {
+        font-size: 12px;
+        text-transform: uppercase;
+        border-bottom: 1px solid #ddd;
+        padding: 15px 0;
+        color: #888;
+    }
+
+    .table-detail td {
+        padding: 20px 0;
+        vertical-align: middle;
+        border-bottom: 1px solid #eee;
+    }
+
+    .item-img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border: 1px solid #eee;
+        margin-right: 15px;
+        float: left;
+    }
+
+    /* Tổng tiền */
+    .summary-section {
+        margin-top: 20px;
+        text-align: right;
+    }
+
+    .summary-row {
+        margin-bottom: 10px;
+        font-size: 14px;
+    }
+
+    .summary-total {
+        font-size: 20px;
+        font-weight: bold;
+        color: #000;
+        margin-top: 15px;
+        border-top: 1px solid #eee;
+        padding-top: 15px;
+        display: inline-block;
+        min-width: 250px;
+    }
+
+    /* Nút quay lại */
+    .btn-back {
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+        color: #666;
+        font-size: 13px;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+        .btn-back:hover {
+            color: #000;
+            text-decoration: none;
+        }
+
+    /* Badge trạng thái (Copy từ trang Lịch sử để đồng bộ) */
+    .status-badge {
+        padding: 5px 12px;
+        font-size: 12px;
+        font-weight: bold;
+        text-transform: uppercase;
+        border-radius: 20px;
+        background: #eee;
+        color: #333;
+    }
+</style>
+
+<div class="container order-detail-container">
+
+    <a href="@Url.Action("LichSuDonHang", "User")" class="btn-back">
+        <i class="fa fa-arrow-left" style="margin-right: 5px;"></i> Quay lại danh sách
+    </a>
+
+    <div class="order-header">
+        <div>
+            <h1 class="order-title">Đơn hàng #@Model.MaDonHang</h1>
+            <div class="order-date">Ngày đặt: @Model.NgayDatHang.Value.ToString("dd/MM/yyyy HH:mm")</div>
+        </div>
+        
+        <div>
+            @if (Model.TrangThai == "Chờ xác nhận")
+            {<span class="status-badge" style="background:#eee; color:#555">Chờ xác nhận</span> }
+            else if (Model.TrangThai == "Đang giao hàng")
+            { <span class="status-badge" style="background:#fff3cd; color:#856404">Đang giao hàng</span> }
+            else if (Model.TrangThai == "Hoàn thành")
+            { <span class="status-badge" style="background:#d1e7dd; color:#0f5132">Hoàn thành</span> }
+            else
+            { <span class="status-badge" style="background:#f8d7da; color:#842029">Đã hủy</span>}
+        </div>
+        
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="info-box">
+                <span class="info-label">Địa chỉ nhận hàng</span>
+                <div class="info-content">
+                    <b>@Model.TenNguoiNhanHang</b> <br />
+                    @Model.SDTNhanHang <br />
+                    @Model.DiaChiGiaoHang
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="info-box">
+                <span class="info-label">Phương thức thanh toán</span>
+                <div class="info-content">
+                    @if (Model.PhuongThucThanhToan == "COD")
+                    {
+                        <span>Thanh toán khi nhận hàng (COD)</span>
+                    }
+                    else
+                    {
+                        <span>Thanh toán Online (VNPAY)</span>
+                    }
+                    <br />
+                    <span style="color: green; font-size: 12px;">
+                        <i class="fa fa-check-circle"></i> @(Model.DaThanhToan == true ? "Đã thanh toán" : "Chưa thanh toán")
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h4 style="font-weight: bold; margin-bottom: 20px; font-size: 16px; text-transform: uppercase;">Sản phẩm đã đặt</h4>
+
+    <table class="table table-borderless table-detail">
+        <thead>
+            <tr>
+                <th style="width: 50%">Sản phẩm</th>
+                <th style="width: 15%; text-align: center;">Đơn giá</th>
+                <th style="width: 15%; text-align: center;">Số lượng</th>
+                <th style="width: 20%; text-align: right;">Thành tiền</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.ChiTietDonHangs)
+            {
+                <tr>
+                    <td>
+                        <img src="@item.BienTheSanPham.AnhBienThe" class="item-img" onerror="this.src='/Content/Images/no-image.png'" />
+                        <div style="padding-top: 10px;">
+                            <strong>@item.BienTheSanPham.SanPham.TenSanPham</strong> <br />
+                            <small style="color: #888;">@item.BienTheSanPham.DungTich ml | @item.BienTheSanPham.NongDo</small>
+                        </div>
+                    </td>
+                    <td style="text-align: center;">@string.Format("{0:N0}₫", item.Gia)</td>
+                    <td style="text-align: center;">x @item.SoLuong</td>
+                    <td style="text-align: right; font-weight: bold;">
+                        @string.Format("{0:N0}₫", item.Gia * item.SoLuong)
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="summary-section">
+        <div class="summary-row">
+            <span style="margin-right: 30px; color: #666;">Tạm tính:</span>
+            <span>@string.Format("{0:N0}₫", Model.TongTien)</span>
+        </div>
+
+        <div class="summary-row">
+            <span style="margin-right: 30px; color: #666;">Phí vận chuyển:</span>
+            <span>0₫</span>
+        </div>
+
+        <div class="summary-total">
+            <span style="margin-right: 30px; font-size: 16px;">TỔNG CỘNG:</span>
+            <span>@string.Format("{0:N0}₫", Model.TongTien)</span>
+        </div>
+    </div>
+
+    <div style="margin-top: 40px; text-align: center;">
+        <button onclick="window.print()" class="btn btn-default">
+            <i class="fa fa-print"></i> In hóa đơn
+        </button>
+    </div>
+
+</div>

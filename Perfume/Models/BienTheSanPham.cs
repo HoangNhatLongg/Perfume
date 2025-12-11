@@ -17,6 +17,7 @@ namespace Perfume.Models
         public BienTheSanPham()
         {
             this.ChiTietDonHangs = new HashSet<ChiTietDonHang>();
+            this.GioHangItems = new HashSet<GioHangItem>();
         }
     
         public int MaBienThe { get; set; }
@@ -25,10 +26,11 @@ namespace Perfume.Models
         public string NongDo { get; set; }
         public decimal GiaBan { get; set; }
         public Nullable<int> SoLuongTon { get; set; }
-        public string SKU { get; set; }
         public Nullable<System.DateTime> NgayTao { get; set; }
+        public string AnhBienThe { get; set; }
     
         public virtual SanPham SanPham { get; set; }
         public virtual ICollection<ChiTietDonHang> ChiTietDonHangs { get; set; }
+        public virtual ICollection<GioHangItem> GioHangItems { get; set; }
     }
 }

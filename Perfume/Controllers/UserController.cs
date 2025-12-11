@@ -3,7 +3,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
+using System.Net.Http;
 using System.Net.Mail;
+using System.Threading.Tasks;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.UI.WebControls;
@@ -17,6 +19,11 @@ namespace Perfume.Controllers
         [HttpGet]
         public ActionResult DangNhap()
         {
+            if (Session["TaiKhoan"] != null)
+            {
+                return RedirectToAction("Index", "TrangChu");
+            }
+
             HttpCookie cookie = Request.Cookies["DangNhap"];
             if (cookie != null)
             {
@@ -26,9 +33,9 @@ namespace Perfume.Controllers
                 if (kh != null)
                 {
                     Session["TaiKhoan"] = kh;
-                    return RedirectToAction("Index", "TrangChu");
                 }
             }
+
             return View();
         }
         [HttpPost]
@@ -49,8 +56,10 @@ namespace Perfume.Controllers
                 ModelState.AddModelError("", "Tên đăng nhập hoặc mật khẩu không đúng.");
                 return View(model);
             }
-
             Session["TaiKhoan"] = kh;
+            Session["UserId"] = kh.MaKhachHang;
+            Session["TenKhachHang"] = kh.HoTen;
+            Session["Email"] = kh.Email;
 
             if (model.GhiNho)
             {
@@ -146,6 +155,124 @@ namespace Perfume.Controllers
             };
 
             smtp.Send(message);
+        }
+
+        private string clientId = "626244207176-q1oim6bj6avv5aj2s8fv3icjorc86bo1.apps.googleusercontent.com";
+        private string clientSecret = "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";
+        private string redirectUri = "http://www.PerfumeStore.somee.com/User/LoginGoogle";
+
+        public ActionResult GoogleLoginRedirect()
+        {
+            string url =
+                "https://accounts.google.com/o/oauth2/v2/auth" +
+                "?response_type=code" +
+                "&scope=email%20profile" +
+                "&redirect_uri=" + HttpUtility.UrlEncode(redirectUri) +
+                "&client_id=" + clientId;
+
+            return Redirect(url);
+        }
+
+        private async Task<string> ExchangeCodeForTokenAsync(string code, string clientId, string redirectUri, string clientSecret)
+        {
+            string tokenEndpoint = "https://oauth2.googleapis.com/token";
+
+            using (var client = new HttpClient())
+            {
+                var content = new FormUrlEncodedContent(new[]
+                {
+            new KeyValuePair<string, string>("code", code),
+            new KeyValuePair<string, string>("client_id", clientId),
+            new KeyValuePair<string, string>("client_secret", clientSecret),
+            new KeyValuePair<string, string>("redirect_uri", redirectUri),
+            new KeyValuePair<string, string>("grant_type", "authorization_code"),
+        });
+
+                var response = await client.PostAsync(tokenEndpoint, content);
+                var responseString = await response.Content.ReadAsStringAsync();
+
+                dynamic json = Newtonsoft.Json.JsonConvert.DeserializeObject(responseString);
+
+                if (json.error != null)
+                {
+                    throw new Exception("Error exchanging code: " + json.error_description);
+                }
+
+                return json.access_token;
+            }
+        }
+
+        private async Task<dynamic> GetGoogleUserInfoAsync(string accessToken)
+        {
+            using (var client = new HttpClient())
+            {
+                client.DefaultRequestHeaders.Authorization =
+                    new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", accessToken);
+
+                var response = await client.GetAsync("https://www.googleapis.com/oauth2/v2/userinfo");
+                var json = await response.Content.ReadAsStringAsync();
+
+                return Newtonsoft.Json.JsonConvert.DeserializeObject(json);
+            }
+        }
+
+        public async Task<ActionResult> LoginGoogle(string code)
+        {
+            string clientId = "626244207176-q1oim6bj6avv5aj2s8fv3icjorc86bo1.apps.googleusercontent.com";
+            string clientSecret = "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";
+            string redirectUri = "http://www.PerfumeStore.somee.com/User/LoginGoogle";
+
+            if (string.IsNullOrEmpty(code))
+                return RedirectToAction("DangNhap");
+
+            try
+            {
+                var accessToken = await ExchangeCodeForTokenAsync(code, clientId, redirectUri, clientSecret);
+
+                // Lấy thông tin user từ Google
+                var userInfo = await GetGoogleUserInfoAsync(accessToken);
+
+                string name = userInfo.name;
+                string email = userInfo.email;
+
+                if (string.IsNullOrEmpty(email))
+                {
+                    ViewBag.Error = "Không thể lấy email từ Google!";
+                    return RedirectToAction("DangNhap");
+                }
+
+                // Kiểm tra xem email đã tồn tại chưa
+                KhachHang kh = db.KhachHangs.SingleOrDefault(x => x.Email == email);
+
+                if (kh == null)
+                {
+                    string pass = Guid.NewGuid().ToString("N").Substring(0, 10);
+
+                    KhachHang khNew = new KhachHang
+                    {
+                        HoTen = name,
+                        Email = email,
+                        TaiKhoan = email.Length > 15 ? email.Substring(0, 15) : email,
+                        MatKhau = pass
+                    };
+
+                    db.KhachHangs.Add(khNew);
+                    db.SaveChanges();
+
+                    Session["TaiKhoan"] = khNew;
+                }
+                else
+                {
+                    Session["TaiKhoan"] = kh;
+                }
+
+
+                return RedirectToAction("Index", "TrangChu");
+            }
+            catch (Exception ex)
+            {
+                return Content("Lỗi Google Login: " + ex.Message);
+            }
         }
     }
 }

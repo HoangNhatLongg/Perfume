@@ -1,0 +1,41 @@
+﻿
+@model List<Perfume.Models.KhachHang>
+@{
+    ViewBag.Title = "Quản lý khách hàng";
+    Layout = "~/Areas/Perfume_Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Danh sách khách hàng</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Tài khoản</th>
+            <th>Họ tên</th>
+            <th>Email</th>
+            <th>Ngày tạo</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var kh in Model)
+        {
+            <tr>
+                <td>@kh.MaKhachHang</td>
+                <td>@kh.TaiKhoan</td>
+                <td>@kh.HoTen</td>
+                <td>@kh.Email</td>
+                <td>@(kh.NgayTao?.ToString("dd/MM/yyyy"))</td>
+
+
+                <td>
+                    @Html.ActionLink("Chi tiết", "ChiTiet", new { id = kh.MaKhachHang }, new { @class = "btn btn-info btn-sm" })
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+

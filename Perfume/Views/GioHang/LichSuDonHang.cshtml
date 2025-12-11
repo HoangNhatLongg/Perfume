@@ -1,0 +1,193 @@
+﻿@model IEnumerable<Perfume.Models.DonHang>
+
+@{
+    ViewBag.Title = "Lịch Sử Đơn Hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* Container chính */
+    .history-container {
+        padding: 50px 0;
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        color: #333;
+    }
+
+    .page-title {
+        font-size: 24px;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin-bottom: 30px;
+        letter-spacing: 1px;
+    }
+
+    /* Bảng lịch sử */
+    .table-history {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .table-history th {
+            border-top: 2px solid #000;
+            border-bottom: 2px solid #000;
+            text-align: left;
+            padding: 15px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .table-history td {
+            padding: 20px 10px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        .table-history tr:hover td {
+            background-color: #fafafa; /* Hiệu ứng hover nhẹ */
+        }
+
+    /* Badge trạng thái */
+    .badge-status {
+        padding: 6px 12px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        display: inline-block;
+        min-width: 100px;
+        text-align: center;
+    }
+
+    /* Màu sắc trạng thái (Tùy chỉnh theo logic của bạn) */
+    .status-new {
+        background-color: #eee;
+        color: #555;
+    }
+    /* Mới / Chờ duyệt */
+    .status-processing {
+        background-color: #fff3cd;
+        color: #856404;
+    }
+    /* Đang xử lý */
+    .status-completed {
+        background-color: #d1e7dd;
+        color: #0f5132;
+    }
+    /* Hoàn thành */
+    .status-cancelled {
+        background-color: #f8d7da;
+        color: #842029;
+    }
+    /* Đã hủy */
+
+    /* Nút xem chi tiết */
+    .btn-detail {
+        border: 1px solid #ddd;
+        padding: 8px 15px;
+        color: #333;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+        transition: all 0.2s;
+        display: inline-block;
+    }
+
+        .btn-detail:hover {
+            border-color: #000;
+            background-color: #000;
+            color: #fff;
+            text-decoration: none;
+        }
+
+    /* Trạng thái trống */
+    .empty-state {
+        text-align: center;
+        padding: 60px 0;
+        background: #f9f9f9;
+        margin-top: 20px;
+    }
+</style>
+
+<div class="container history-container">
+    <div class="row">
+        <div class="col-md-12">
+            <h2 class="page-title">Lịch Sử Đơn Hàng</h2>
+
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table-history">
+                        <thead>
+                            <tr>
+                                <th>Mã Đơn</th>
+                                <th>Ngày đặt</th>
+                                <th>Người nhận</th>
+                                <th>Tổng tiền</th>
+                                <th>Trạng thái</th>
+                                <th style="text-align: right;">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <b>#@item.MaDonHang</b>
+                                    </td>
+                                    <td>
+                                        @item.NgayDatHang.Value.ToString("dd/MM/yyyy")
+                                        <br />
+                                        <span style="font-size: 11px; color: #999;">@item.NgayDatHang.Value.ToString("HH:mm")</span>
+                                    </td>
+                                    <td>
+                                        @item.TenNguoiNhanHang
+                                        <div style="font-size: 11px; color: #888;">@item.SDTNhanHang</div>
+                                    </td>
+                                    <td style="font-weight: bold;">
+                                        @string.Format("{0:N0}₫", item.TongTien)
+                                    </td>
+                                    <td>
+
+                                        @if (item.TrangThai == "Chờ xác nhận")
+                                        {
+                                            <span class="badge-status status-new">Chờ xác nhận</span>
+                                        }
+                                        else if (item.TrangThai == "Đang giao")
+                                        {
+                                            <span class="badge-status status-processing">Đang giao</span>
+                                        }
+                                        else if (item.TrangThai == "Hoàn thành")
+                                        {
+                                            <span class="badge-status status-completed">Hoàn thành</span>
+                                        }
+                                        else 
+                                        {
+                                            <span class="badge-status status-cancelled">Đã hủy</span>
+        }
+                                        </td>
+                                    <td style="text-align: right;">
+                                        <a href="@Url.Action("ChiTietDonHang", "GioHang", new { id = item.MaDonHang })" class="btn-detail">
+                                            Xem chi tiết
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <p style="font-size: 16px; margin-bottom: 20px;">Bạn chưa có đơn hàng nào.</p>
+                    <a href="/TrangChu" class="btn btn-dark" style="padding: 10px 30px; text-transform: uppercase;">
+                        Bắt đầu mua sắm ngay
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

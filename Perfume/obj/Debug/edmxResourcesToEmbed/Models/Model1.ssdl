@@ -1,5 +1,28 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Schema Namespace="PerfumeModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="ADMIN">
+    <Key>
+      <PropertyRef Name="MaAD" />
+    </Key>
+    <Property Name="MaAD" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="HoTen" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="DienThoai" Type="varchar" MaxLength="10" Nullable="false" />
+    <Property Name="TenDN" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="MatKhau" Type="varchar" MaxLength="200" Nullable="false" />
+    <Property Name="Quyen" Type="int" />
+  </EntityType>
+  <EntityType Name="Banner">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Title" Type="nvarchar" MaxLength="200" />
+    <Property Name="Subtitle" Type="nvarchar" MaxLength="300" />
+    <Property Name="ImageBanner" Type="nvarchar" MaxLength="300" />
+    <Property Name="IsActive" Type="bit" />
+    <Property Name="Position" Type="int" Nullable="false" />
+    <Property Name="NgayTao" Type="datetime" />
+  </EntityType>
   <EntityType Name="BienTheSanPham">
     <Key>
       <PropertyRef Name="MaBienThe" />
@@ -10,8 +33,8 @@
     <Property Name="NongDo" Type="nvarchar" MaxLength="50" Nullable="false" />
     <Property Name="GiaBan" Type="decimal" Precision="18" Scale="2" Nullable="false" />
     <Property Name="SoLuongTon" Type="int" />
-    <Property Name="SKU" Type="varchar" MaxLength="50" />
     <Property Name="NgayTao" Type="datetime" />
+    <Property Name="AnhBienThe" Type="varchar" MaxLength="100" />
   </EntityType>
   <EntityType Name="ChiTietDonHang">
     <Key>
@@ -54,6 +77,26 @@
     <Property Name="TrangThai" Type="nvarchar" MaxLength="50" />
     <Property Name="DiaChiGiaoHang" Type="nvarchar" MaxLength="255" Nullable="false" />
     <Property Name="PhuongThucThanhToan" Type="nvarchar" MaxLength="50" />
+    <Property Name="TenNguoiNhanHang" Type="nvarchar" MaxLength="100" />
+    <Property Name="SDTNhanHang" Type="varchar" MaxLength="10" />
+    <Property Name="DaThanhToan" Type="bit" />
+  </EntityType>
+  <EntityType Name="GioHang">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="MaKhachHang" Type="int" Nullable="false" />
+    <Property Name="NgayTao" Type="datetime" />
+  </EntityType>
+  <EntityType Name="GioHangItem">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="GioHangId" Type="int" Nullable="false" />
+    <Property Name="MaBienThe" Type="int" Nullable="false" />
+    <Property Name="SoLuong" Type="int" Nullable="false" />
   </EntityType>
   <EntityType Name="HangNuocHoa">
     <Key>
@@ -74,6 +117,16 @@
     <Property Name="TaiKhoan" Type="varchar" MaxLength="30" Nullable="false" />
     <Property Name="MatKhau" Type="varchar" MaxLength="255" Nullable="false" />
     <Property Name="NgayTao" Type="datetime" />
+  </EntityType>
+  <EntityType Name="MENU">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="MenuName" Type="nvarchar" MaxLength="50" />
+    <Property Name="MenuLink" Type="nvarchar" MaxLength="100" />
+    <Property Name="ParentId" Type="int" />
+    <Property Name="OrderNumber" Type="int" />
   </EntityType>
   <EntityType Name="NhomHuong">
     <Key>
@@ -98,6 +151,16 @@
     <Property Name="NgayTao" Type="datetime" />
     <Property Name="DoLuuHuong" Type="nvarchar" MaxLength="200" />
     <Property Name="MaNhomHuong" Type="int" />
+  </EntityType>
+  <EntityType Name="TRANGTIN">
+    <Key>
+      <PropertyRef Name="MaTT" />
+    </Key>
+    <Property Name="MaTT" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TenTrang" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="NoiDung" Type="ntext" />
+    <Property Name="NgayTao" Type="smalldatetime" />
+    <Property Name="MetaTitle" Type="nvarchar" MaxLength="100" />
   </EntityType>
   <EntityType Name="YeuThich">
     <Key>
@@ -184,42 +247,6 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
-  <Association Name="FK__SanPham__MaDanhM__29572725">
-    <End Role="DanhMuc" Type="Self.DanhMuc" Multiplicity="0..1" />
-    <End Role="SanPham" Type="Self.SanPham" Multiplicity="*" />
-    <ReferentialConstraint>
-      <Principal Role="DanhMuc">
-        <PropertyRef Name="MaDanhMuc" />
-      </Principal>
-      <Dependent Role="SanPham">
-        <PropertyRef Name="MaDanhMuc" />
-      </Dependent>
-    </ReferentialConstraint>
-  </Association>
-  <Association Name="FK__SanPham__MaHang__286302EC">
-    <End Role="HangNuocHoa" Type="Self.HangNuocHoa" Multiplicity="0..1" />
-    <End Role="SanPham" Type="Self.SanPham" Multiplicity="*" />
-    <ReferentialConstraint>
-      <Principal Role="HangNuocHoa">
-        <PropertyRef Name="MaHang" />
-      </Principal>
-      <Dependent Role="SanPham">
-        <PropertyRef Name="MaHang" />
-      </Dependent>
-    </ReferentialConstraint>
-  </Association>
-  <Association Name="FK__SanPham__MaNhomH__5CD6CB2B">
-    <End Role="NhomHuong" Type="Self.NhomHuong" Multiplicity="0..1" />
-    <End Role="SanPham" Type="Self.SanPham" Multiplicity="*" />
-    <ReferentialConstraint>
-      <Principal Role="NhomHuong">
-        <PropertyRef Name="MaNhomHuong" />
-      </Principal>
-      <Dependent Role="SanPham">
-        <PropertyRef Name="MaNhomHuong" />
-      </Dependent>
-    </ReferentialConstraint>
-  </Association>
   <Association Name="FK__YeuThich__MaKhac__48CFD27E">
     <End Role="KhachHang" Type="Self.KhachHang" Multiplicity="0..1">
       <OnDelete Action="Cascade" />
@@ -248,16 +275,98 @@
       </Dependent>
     </ReferentialConstraint>
   </Association>
+  <Association Name="FK_GH_Item_BienThe">
+    <End Role="BienTheSanPham" Type="Self.BienTheSanPham" Multiplicity="1" />
+    <End Role="GioHangItem" Type="Self.GioHangItem" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="BienTheSanPham">
+        <PropertyRef Name="MaBienThe" />
+      </Principal>
+      <Dependent Role="GioHangItem">
+        <PropertyRef Name="MaBienThe" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_GH_Item_GioHang">
+    <End Role="GioHang" Type="Self.GioHang" Multiplicity="1" />
+    <End Role="GioHangItem" Type="Self.GioHangItem" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="GioHang">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="GioHangItem">
+        <PropertyRef Name="GioHangId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_GioHang_User">
+    <End Role="KhachHang" Type="Self.KhachHang" Multiplicity="1" />
+    <End Role="GioHang" Type="Self.GioHang" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="KhachHang">
+        <PropertyRef Name="MaKhachHang" />
+      </Principal>
+      <Dependent Role="GioHang">
+        <PropertyRef Name="MaKhachHang" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_SanPham_DanhMuc">
+    <End Role="DanhMuc" Type="Self.DanhMuc" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="SanPham" Type="Self.SanPham" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DanhMuc">
+        <PropertyRef Name="MaDanhMuc" />
+      </Principal>
+      <Dependent Role="SanPham">
+        <PropertyRef Name="MaDanhMuc" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_SanPham_Hang">
+    <End Role="HangNuocHoa" Type="Self.HangNuocHoa" Multiplicity="0..1" />
+    <End Role="SanPham" Type="Self.SanPham" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="HangNuocHoa">
+        <PropertyRef Name="MaHang" />
+      </Principal>
+      <Dependent Role="SanPham">
+        <PropertyRef Name="MaHang" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_SanPham_NhomHuong">
+    <End Role="NhomHuong" Type="Self.NhomHuong" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="SanPham" Type="Self.SanPham" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="NhomHuong">
+        <PropertyRef Name="MaNhomHuong" />
+      </Principal>
+      <Dependent Role="SanPham">
+        <PropertyRef Name="MaNhomHuong" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
   <EntityContainer Name="PerfumeModelStoreContainer">
+    <EntitySet Name="ADMIN" EntityType="Self.ADMIN" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Banner" EntityType="Self.Banner" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="BienTheSanPham" EntityType="Self.BienTheSanPham" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="ChiTietDonHang" EntityType="Self.ChiTietDonHang" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="DanhGia" EntityType="Self.DanhGia" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="DanhMuc" EntityType="Self.DanhMuc" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="DonHang" EntityType="Self.DonHang" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="GioHang" EntityType="Self.GioHang" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="GioHangItem" EntityType="Self.GioHangItem" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="HangNuocHoa" EntityType="Self.HangNuocHoa" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="KhachHang" EntityType="Self.KhachHang" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MENU" EntityType="Self.MENU" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="NhomHuong" EntityType="Self.NhomHuong" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="SanPham" EntityType="Self.SanPham" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TRANGTIN" EntityType="Self.TRANGTIN" Schema="dbo" store:Type="Tables" />
     <EntitySet Name="YeuThich" EntityType="Self.YeuThich" Schema="dbo" store:Type="Tables" />
     <AssociationSet Name="FK__BienTheSa__MaSan__2F10007B" Association="Self.FK__BienTheSa__MaSan__2F10007B">
       <End Role="SanPham" EntitySet="SanPham" />
@@ -283,18 +392,6 @@
       <End Role="KhachHang" EntitySet="KhachHang" />
       <End Role="DonHang" EntitySet="DonHang" />
     </AssociationSet>
-    <AssociationSet Name="FK__SanPham__MaDanhM__29572725" Association="Self.FK__SanPham__MaDanhM__29572725">
-      <End Role="DanhMuc" EntitySet="DanhMuc" />
-      <End Role="SanPham" EntitySet="SanPham" />
-    </AssociationSet>
-    <AssociationSet Name="FK__SanPham__MaHang__286302EC" Association="Self.FK__SanPham__MaHang__286302EC">
-      <End Role="HangNuocHoa" EntitySet="HangNuocHoa" />
-      <End Role="SanPham" EntitySet="SanPham" />
-    </AssociationSet>
-    <AssociationSet Name="FK__SanPham__MaNhomH__5CD6CB2B" Association="Self.FK__SanPham__MaNhomH__5CD6CB2B">
-      <End Role="NhomHuong" EntitySet="NhomHuong" />
-      <End Role="SanPham" EntitySet="SanPham" />
-    </AssociationSet>
     <AssociationSet Name="FK__YeuThich__MaKhac__48CFD27E" Association="Self.FK__YeuThich__MaKhac__48CFD27E">
       <End Role="KhachHang" EntitySet="KhachHang" />
       <End Role="YeuThich" EntitySet="YeuThich" />
@@ -302,6 +399,30 @@
     <AssociationSet Name="FK__YeuThich__MaSanP__49C3F6B7" Association="Self.FK__YeuThich__MaSanP__49C3F6B7">
       <End Role="SanPham" EntitySet="SanPham" />
       <End Role="YeuThich" EntitySet="YeuThich" />
+    </AssociationSet>
+    <AssociationSet Name="FK_GH_Item_BienThe" Association="Self.FK_GH_Item_BienThe">
+      <End Role="BienTheSanPham" EntitySet="BienTheSanPham" />
+      <End Role="GioHangItem" EntitySet="GioHangItem" />
+    </AssociationSet>
+    <AssociationSet Name="FK_GH_Item_GioHang" Association="Self.FK_GH_Item_GioHang">
+      <End Role="GioHang" EntitySet="GioHang" />
+      <End Role="GioHangItem" EntitySet="GioHangItem" />
+    </AssociationSet>
+    <AssociationSet Name="FK_GioHang_User" Association="Self.FK_GioHang_User">
+      <End Role="KhachHang" EntitySet="KhachHang" />
+      <End Role="GioHang" EntitySet="GioHang" />
+    </AssociationSet>
+    <AssociationSet Name="FK_SanPham_DanhMuc" Association="Self.FK_SanPham_DanhMuc">
+      <End Role="DanhMuc" EntitySet="DanhMuc" />
+      <End Role="SanPham" EntitySet="SanPham" />
+    </AssociationSet>
+    <AssociationSet Name="FK_SanPham_Hang" Association="Self.FK_SanPham_Hang">
+      <End Role="HangNuocHoa" EntitySet="HangNuocHoa" />
+      <End Role="SanPham" EntitySet="SanPham" />
+    </AssociationSet>
+    <AssociationSet Name="FK_SanPham_NhomHuong" Association="Self.FK_SanPham_NhomHuong">
+      <End Role="NhomHuong" EntitySet="NhomHuong" />
+      <End Role="SanPham" EntitySet="SanPham" />
     </AssociationSet>
   </EntityContainer>
 </Schema>

@@ -1,0 +1,714 @@
+﻿@model Perfume.Models.SanPham
+@using Perfume.Models
+
+@{
+    ViewBag.Title = "Chi Tiết Sản Phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var bienThe = ViewBag.BienThe as List<BienTheSanPham>;
+}
+
+<style>
+    /* Tổng quan font và màu sắc */
+    .product-detail-container {
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        color: #333;
+    }
+
+    /* Ảnh sản phẩm */
+    .main-img {
+        width: 100%;
+        border-radius: 0;
+        object-fit: cover;
+    }
+
+    /* Thông tin header */
+    .product-title {
+        font-size: 24px;
+        font-weight: 500;
+        margin-bottom: 5px;
+    }
+
+    .product-meta {
+        font-size: 13px;
+        color: #666;
+        margin-bottom: 15px;
+    }
+
+        .product-meta span {
+            margin-right: 10px;
+        }
+
+    /* Giá */
+    .price-wrapper {
+        margin-bottom: 20px;
+        align-items: baseline;
+        display: flex;
+        gap: 10px;
+    }
+
+    .current-price {
+        font-size: 20px;
+        font-weight: bold;
+        color: #000;
+    }
+
+    .old-price {
+        text-decoration: line-through;
+        color: #999;
+        font-size: 16px;
+        font-weight: normal;
+    }
+
+    /* Nút chọn biến thể (Size) */
+    .variant-label {
+        font-size: 14px;
+        margin-bottom: 8px;
+        font-weight: bold;
+        display: block;
+    }
+
+    .variant-container {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+
+    .variant-btn {
+        border: 1px solid #ddd;
+        background: #fff;
+        padding: 8px 15px;
+        min-width: 60px;
+        text-align: center;
+        cursor: pointer;
+        font-size: 13px;
+        transition: all 0.2s;
+        border-radius: 4px;
+    }
+
+        .variant-btn:hover {
+            border-color: #000;
+        }
+
+    .variant-active {
+        border-color: #000;
+        background: #000;
+        color: #fff;
+    }
+
+    /* Bộ chọn số lượng */
+    .qty-wrapper {
+        display: flex;
+        align-items: center;
+        border: 1px solid #ddd;
+        width: fit-content;
+        margin-bottom: 20px;
+        height: 40px;
+    }
+
+    .qty-btn {
+        background: #fff;
+        border: none;
+        width: 35px;
+        height: 100%;
+        font-size: 16px;
+        cursor: pointer;
+        color: #333;
+    }
+
+    .qty-input {
+        width: 40px;
+        border: none;
+        text-align: center;
+        font-weight: bold;
+        outline: none;
+        height: 100%;
+    }
+
+    .qty-btn:hover {
+        background-color: #f9f9f9;
+    }
+
+    /* Nút Mua hàng */
+    .btn-add-cart {
+        background-color: #1a1a1a;
+        color: #fff;
+        width: 100%;
+        padding: 15px;
+        text-transform: uppercase;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        transition: background 0.3s;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+        .btn-add-cart:hover {
+            background-color: #333;
+            color: #fff;
+        }
+
+    /* Phần icon dịch vụ (Free ship...) */
+    .service-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-top: 25px;
+        margin-bottom: 25px;
+        font-size: 12px;
+        color: #555;
+    }
+
+    .service-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    /* Accordion (Chi tiết sản phẩm sổ xuống) */
+    .accordion-item {
+        border-bottom: 1px solid #eee;
+    }
+
+    .accordion-header {
+        width: 100%;
+        padding: 15px 0;
+        background: none;
+        border: none;
+        text-align: left;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .accordion-content {
+        display: none;
+        padding-bottom: 15px;
+        font-size: 13px;
+        line-height: 1.6;
+        color: #555;
+    }
+
+    .accordion-icon {
+        transition: transform 0.3s;
+    }
+
+    .rotate {
+        transform: rotate(180deg);
+    }
+
+    /* --- CSS CHO PHẦN ĐÁNH GIÁ (MỚI) --- */
+    .rating-box {
+        border: 1px solid #eee;
+        background: #fafafa;
+        padding: 15px;
+        border-radius: 6px;
+    }
+
+    .rating-header {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .rating-score {
+        font-size: 38px;
+        font-weight: bold;
+        color: #ff9900;
+    }
+
+    .rating-stars {
+        font-size: 18px;
+        color: #ff9900;
+        margin-bottom: 5px;
+    }
+
+    .rating-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+        font-size: 13px;
+    }
+
+    .rating-bar {
+        background: #ddd;
+        height: 8px;
+        width: 200px;
+        border-radius: 4px;
+        overflow: hidden;
+    }
+
+    .rating-bar-fill {
+        background: #ffbb33;
+        height: 8px;
+    }
+
+    .review-item {
+        border-bottom: 1px solid #ddd;
+        padding: 15px 0;
+    }
+
+    .review-name {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .review-date {
+        font-size: 12px;
+        color: #888;
+        margin-bottom: 5px;
+    }
+
+    /* FORM ĐÁNH GIÁ HIỆN ĐẠI */
+    .review-form-container {
+        background: #fff;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        border: 1px solid #eee;
+        margin-top: 30px;
+    }
+
+    .review-form-title {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        border-bottom: 2px solid #ff9900;
+        display: inline-block;
+        padding-bottom: 5px;
+    }
+
+    /* Star Rating Logic (Flex Reverse) */
+    .star-rating-input {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+        gap: 5px;
+        margin-bottom: 15px;
+    }
+
+        .star-rating-input input {
+            display: none;
+        }
+
+        .star-rating-input label {
+            font-size: 32px;
+            color: #e0e0e0;
+            cursor: pointer;
+            transition: color 0.2s;
+            line-height: 1;
+        }
+
+            /* Hover & Checked Effects */
+            .star-rating-input input:checked ~ label,
+            .star-rating-input label:hover,
+            .star-rating-input label:hover ~ label {
+                color: #ffcc00;
+            }
+
+    .custom-textarea {
+        width: 100%;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        padding: 15px;
+        font-size: 14px;
+        min-height: 100px;
+        resize: vertical;
+        margin-bottom: 15px;
+    }
+
+        .custom-textarea:focus {
+            outline: none;
+            border-color: #ff9900;
+            box-shadow: 0 0 5px rgba(255,153,0,0.3);
+        }
+
+    .btn-submit-review {
+        background-color: #333;
+        color: white;
+        padding: 10px 30px;
+        border: none;
+        border-radius: 4px;
+        font-weight: bold;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .btn-submit-review:hover {
+            background-color: #ff9900;
+            color: #fff;
+        }
+</style>
+
+<div class="container product-detail-container mt-5">
+    <div class="row">
+        <div class="col-md-6">
+            <div style="background-color: #f9f9f9; padding: 20px; text-align: center;">
+                <img id="imgBienThe" src="@Model.Anh" class="main-img" alt="@Model.TenSanPham" />
+            </div>
+        </div>
+
+        <div class="col-md-6">
+
+            <h1 class="product-title">@Model.TenSanPham</h1>
+
+            <div class="product-meta">
+                <span>
+                    Thương hiệu:
+                    <b>@(Model.HangNuocHoa?.TenHang ?? "Đang cập nhật")</b>
+                </span>
+                |
+                <span>Nhóm hương: @(Model.NhomHuong1?.TenNhomHuong ?? "Đang cập nhật")</span>
+                |
+                <span>MSP: @(Model.MaSanPham.ToString().PadLeft(8, '0'))</span>
+            </div>
+
+            <div style="margin-bottom: 15px; font-size: 13px;">
+                <span style="color: #ffcc00;">★★★★★</span>
+                <span>(@(ViewBag.SoDanhGia ?? 0) đánh giá)</span>
+                <span style="float: right; cursor:pointer;">
+                    <i id="heartIcon"
+                       class="@(ViewBag.IsFavorite == true ? "fas fa-heart text-danger" : "far fa-heart")"
+                       onclick="toggleFavorite(@Model.MaSanPham)">
+                    </i>
+                </span>
+            </div>
+
+            <div class="price-wrapper">
+                @if (bienThe != null && bienThe.Count > 0)
+                {
+                    <span class="current-price" id="gia">@bienThe.First().GiaBan.ToString("N0")₫</span>
+                    <span class="old-price">@ViewBag.GiaGoc.ToString("N0")₫</span>
+                }
+                else
+                {
+                    <span class="text-danger">Đang cập nhật giá</span>
+                }
+            </div>
+
+            @if (bienThe != null && bienThe.Count > 0)
+            {
+                <span class="variant-label">Kích thước:</span>
+                <div class="variant-container">
+                    @foreach (var bt in bienThe)
+                    {
+                        <div class="variant-btn"
+                             data-id="@bt.MaBienThe"
+                             data-gia="@bt.GiaBan"
+                             data-img="@bt.AnhBienThe"
+                             data-qty="@bt.SoLuongTon">
+                            @bt.DungTich ml
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <p class="text-danger">Hết hàng hoặc chưa có biến thể.</p>
+            }
+
+            <div style="margin-bottom: 20px;">
+                <div class="qty-wrapper">
+                    <button id="minus" class="qty-btn">-</button>
+                    <input id="qty" value="1" class="qty-input" />
+                    <button id="plus" class="qty-btn">+</button>
+                </div>
+            </div>
+
+            <button id="btnAddToCart" class="btn-add-cart">
+                <i class="fa fa-shopping-bag"></i> THÊM VÀO GIỎ HÀNG
+            </button>
+
+            <div class="service-grid">
+                <div class="service-item"><i class="fa fa-truck"></i> Miễn phí vận chuyển <sup>(?)</sup></div>
+                <div class="service-item"><i class="fa fa-rocket"></i> Giao hàng hỏa tốc <sup>(?)</sup></div>
+                <div class="service-item"><i class="fa fa-shield"></i> Bảo hành chu đáo <sup>(?)</sup></div>
+                <div class="service-item"><i class="fa fa-undo"></i> Hoàn trả sản phẩm <sup>(?)</sup></div>
+            </div>
+
+            <hr style="border-top: 1px solid #eee;">
+
+            <div class="accordion-section">
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        Chi tiết sản phẩm <span class="accordion-icon"><i class="fa fa-angle-down"></i></span>
+                    </button>
+                    <div class="accordion-content" style="display: block;">
+                        <p>@Model.MoTa</p>
+                        <p>Độ lưu hương: @Model.DoLuuHuong</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        Cá nhân hóa nhãn chai <span class="accordion-icon"><i class="fa fa-angle-down"></i></span>
+                    </button>
+                    <div class="accordion-content">
+                        Nội dung về dịch vụ khắc tên hoặc in ấn lên chai...
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        Hướng dẫn bảo quản <span class="accordion-icon"><i class="fa fa-angle-down"></i></span>
+                    </button>
+                    <div class="accordion-content">
+                        Để nơi khô ráo, thoáng mát. Tránh ánh nắng trực tiếp...
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <hr />
+
+    <h3>Đánh giá sản phẩm</h3>
+
+    @{
+        double avg = ViewBag.AverageRating == null ? 0 : Convert.ToDouble(ViewBag.AverageRating);
+        int avgInt = (int)Math.Round(avg);
+        int total = ViewBag.TotalRating == null ? 0 : Convert.ToInt32(ViewBag.TotalRating);
+    }
+
+<div class="rating-box" style="margin-bottom:25px;">
+
+    <div class="rating-header">
+        <div class="rating-score">@avg.ToString("0.0")</div>
+
+        <div>
+            <div class="rating-stars">
+                @Html.Raw(new String('★', avgInt))
+                @Html.Raw(new String('☆', 5 - avgInt))
+            </div>
+
+            <div class="rating-count">
+                @total đánh giá
+            </div>
+        </div>
+    </div>
+    @for (int star = 5; star >= 1; star--)
+    {
+        int count = Convert.ToInt32(ViewData["Star" + star] ?? 0);
+        double percent = total == 0 ? 0 : Math.Round(count * 100.0 / total, 1);
+
+        <div class="rating-row">
+            <span>@star sao</span>
+            <div class="rating-bar">
+                <div class="rating-bar-fill" style="width:@percent%"></div>
+            </div>
+            <span>@count</span>
+        </div>
+    }
+
+</div>
+
+    <h3 style="margin-top:20px;">Đánh giá từ người dùng</h3>
+
+    @if (ViewBag.DanhGias != null && ViewBag.DanhGias.Count > 0)
+    {
+        foreach (var dg in ViewBag.DanhGias)
+        {
+            int saoDG = dg.Sao ?? 0;
+            <div class="review-item">
+                <div class="review-name">
+                    <b>@dg.KhachHang.HoTen</b>
+                </div>
+
+                <div class="rating-stars">
+                    @Html.Raw(new String('★', saoDG))
+                    @Html.Raw(new String('☆', 5 - saoDG))
+                </div>
+
+                <div class="review-date">
+                    @(dg.NgayDanhGia?.ToString("dd/MM/yyyy HH:mm") ?? "Không rõ ngày")
+                </div>
+
+                <div>@dg.BinhLuan</div>
+            </div>
+        }
+    }
+    else
+    {
+        <p>Chưa có đánh giá nào.</p>
+    }
+
+
+    @if (Session["TaiKhoan"] != null)
+    {
+        <div class="review-form-container">
+            <div class="review-form-title">Gửi nhận xét của bạn</div>
+
+            <input type="hidden" id="maSanPham" value="@Model.MaSanPham" />
+
+            <div style="margin-bottom:5px; font-weight:bold;">Bạn chấm sản phẩm này mấy sao?</div>
+
+            <div class="star-rating-input">
+                <input type="radio" id="star5" name="sao" value="5" />
+                <label for="star5" title="Tuyệt vời">★</label>
+
+                <input type="radio" id="star4" name="sao" value="4" />
+                <label for="star4" title="Tốt">★</label>
+
+                <input type="radio" id="star3" name="sao" value="3" />
+                <label for="star3" title="Bình thường">★</label>
+
+                <input type="radio" id="star2" name="sao" value="2" />
+                <label for="star2" title="Tệ">★</label>
+
+                <input type="radio" id="star1" name="sao" value="1" />
+                <label for="star1" title="Rất tệ">★</label>
+            </div>
+
+            <div style="margin-top:10px;margin-bottom:10px;font-weight:bold;">Nội dung đánh giá:</div>
+            <textarea id="binhLuan" class="custom-textarea" placeholder="Chia sẻ cảm nhận của bạn..."></textarea>
+
+            <div class="text-right">
+                <button onclick="submitReview()" class="btn-submit-review">Gửi đánh giá</button>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info mt-3">
+            Bạn cần <a href="/User/DangNhap">đăng nhập</a> trước khi đánh giá.
+        </div>
+    }
+
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+
+            @if (bienThe != null && bienThe.Count > 0)
+            {
+                <text>
+                    let selectedVariant = @bienThe.First().MaBienThe;
+                    $(".variant-btn").first().addClass("variant-active");
+                </text>
+            }
+            else
+            {
+                <text>let selectedVariant = null;</text>
+            }
+
+            // Xử lý chọn biến thể (Size)
+            $(".variant-btn").click(function () {
+                $(".variant-btn").removeClass("variant-active");
+                $(this).addClass("variant-active");
+
+                selectedVariant = $(this).data("id");
+
+                let giaMoi = Number($(this).data("gia"));
+                $("#gia").text(giaMoi.toLocaleString("vi-VN") + "₫");
+
+                let imgUrl = $(this).data("img");
+                if(imgUrl) $("#imgBienThe").attr("src", imgUrl);
+            });
+
+            // Xử lý tăng giảm số lượng
+            $("#plus").click(function () {
+                let n = parseInt($("#qty").val());
+                $("#qty").val(n + 1);
+            });
+
+            $("#minus").click(function () {
+                let n = parseInt($("#qty").val());
+                if (n > 1) $("#qty").val(n - 1);
+            });
+
+            // Xử lý thêm vào giỏ hàng
+            $("#btnAddToCart").click(function () {
+                if (!selectedVariant) {
+                    alert("Vui lòng chọn kích thước!");
+                    return;
+                }
+                window.location.href = `/GioHang/ThemGioHang?maBienThe=${selectedVariant}&soLuong=` + $("#qty").val();
+            });
+
+            // Xử lý Accordion
+            $(".accordion-header").click(function() {
+                $(this).next(".accordion-content").slideToggle();
+                $(this).find(".accordion-icon").toggleClass("rotate");
+            });
+        });
+
+        // Xử lý Yêu thích
+        function toggleFavorite(id) {
+            $.post("/YeuThich/Toggle", { id: id }, function (res) {
+                const icon = $("#heartIcon");
+                if (res.success) {
+                    if (res.liked === true) {
+                        icon.removeClass("far fa-heart").addClass("fas fa-heart text-danger");
+                    } else {
+                        icon.removeClass("fas fa-heart text-danger").addClass("far fa-heart");
+                    }
+                } else if (res.message === "login_required") {
+                    alert("Bạn cần đăng nhập để thêm yêu thích!");
+                    window.location.href = "/User/DangNhap";
+                }
+            });
+        }
+
+        function submitReview() {
+            let sao = $("input[name='sao']:checked").val();
+            let binhLuan = $("#binhLuan").val();
+            let maSanPham = $("#maSanPham").val();
+
+            if (!sao) {
+                alert("Vui lòng chọn số sao!");
+                return;
+            }
+
+            $.post("/SanPham/ThemDanhGia",
+                { maSanPham, sao, binhLuan },
+                function (res) {
+
+                    if (res.success) {
+                        alert("Cảm ơn bạn đã đánh giá!");
+
+                        // Cập nhật lại UI không cần reload
+                        $(".rating-score").text(res.average.toFixed(1));
+                        $(".rating-count").text(res.total + " đánh giá");
+
+                        // Cập nhật sao
+                        let stars = "★".repeat(Math.round(res.average)) + "☆".repeat(5 - Math.round(res.average));
+                        $(".rating-stars").html(stars);
+
+                        // Cập nhật % của từng bar
+                        let percent = (n) => res.total === 0 ? 0 : Math.round(n * 100 / res.total);
+
+                        $("[data-star='5']").css("width", percent(res.star5) + "%");
+                        $("[data-star='4']").css("width", percent(res.star4) + "%");
+                        $("[data-star='3']").css("width", percent(res.star3) + "%");
+                        $("[data-star='2']").css("width", percent(res.star2) + "%");
+                        $("[data-star='1']").css("width", percent(res.star1) + "%");
+
+                        location.reload();
+                        return;
+                    }
+
+                    if (res.message === "login_required") {
+                        alert("Bạn phải đăng nhập trước!");
+                        window.location.href = "/User/DangNhap";
+                    }
+
+                    if (res.message === "not_purchased") {
+                        alert("Bạn chỉ có thể đánh giá khi đã mua sản phẩm!");
+                    }
+                }
+            );
+        }
+
+    </script>
+}

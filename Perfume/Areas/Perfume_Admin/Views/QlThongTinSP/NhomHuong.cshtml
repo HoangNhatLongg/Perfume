@@ -1,0 +1,273 @@
+﻿@{
+    ViewBag.Title = "Quản lý Nhóm Hương";
+    Layout = "~/Areas/Perfume_Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h3 class="mb-3">Quản lý Nhóm Hương</h3>
+
+<button class="btn btn-success mb-3" id="btnAdd">
+    <i class="fa fa-plus"></i> Thêm Nhóm Hương
+</button>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Tên Nhóm Hương</th>
+            <th>Mô tả</th>
+            <th>Ảnh</th>
+            <th style="width:150px">Chức năng</th>
+        </tr>
+    </thead>
+    <tbody id="tblNhomHuong"></tbody>
+</table>
+
+<!-- =================== MODAL THÊM =================== -->
+<div class="modal fade" id="modalAdd" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5>Thêm Nhóm Hương</h5>
+                <button class="close" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+
+            <div class="modal-body">
+                <label>Tên nhóm hương</label>
+                <input type="text" id="addTen" class="form-control">
+
+                <label>Mô tả</label>
+                <textarea id="addMoTa" class="form-control"></textarea>
+
+                <label>Ảnh</label>
+                <input type="file" id="addAnh" class="form-control" accept="image/*">
+                <img id="previewAdd" style="width:120px;margin-top:10px;display:none" />
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="btnSaveAdd">Lưu</button>
+                <button class="btn btn-secondary" data-dismiss="modal">Hủy</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- =================== MODAL SỬA =================== -->
+<div class="modal fade" id="modalEdit" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5>Sửa Nhóm Hương</h5>
+                <button class="close" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+
+            <div class="modal-body">
+
+                <input type="hidden" id="editId">
+
+                <label>Tên nhóm hương</label>
+                <input type="text" id="editTen" class="form-control">
+
+                <label>Mô tả</label>
+                <textarea id="editMoTa" class="form-control"></textarea>
+
+                <label>Ảnh</label>
+                <input type="file" id="editAnh" class="form-control" accept="image/*">
+                <img id="previewEdit" style="width:120px;margin-top:10px" />
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-warning" id="btnSaveEdit">Lưu thay đổi</button>
+                <button class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- =================== MODAL XÓA =================== -->
+<div class="modal fade" id="modalDelete" tabindex="-1">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5>Xóa Nhóm Hương</h5>
+                <button class="close" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+
+            <div class="modal-body">
+                Bạn có chắc muốn xóa <b id="delName"></b>?
+                <input type="hidden" id="delId">
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-danger" id="btnConfirmDelete">Xóa</button>
+                <button class="btn btn-secondary" data-dismiss="modal">Hủy</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section script {
+
+    <script>
+
+/*============================ Load danh sách ==========================*/
+function LoadNhomHuong() {
+
+    $.ajax({
+        url: '/Perfume_Admin/QlThongTinSP/NhomHuongList',
+        type: 'GET',
+        success: function (res) {
+
+            $("#tblNhomHuong").empty();
+
+            $.each(res.ds, function (i, v) {
+
+                $("#tblNhomHuong").append(`
+                    <tr>
+                        <td>${v.TenNhomHuong}</td>
+                        <td>${v.MoTa ?? ""}</td>
+                        <td><img src="${v.Anh}" style="width:60px"></td>
+                        <td>
+                            <button class="btn btn-info btn-sm btnEdit" data-id="${v.MaNhomHuong}">
+                                <i class="fa fa-edit"></i>
+                            </button>
+
+                            <button class="btn btn-danger btn-sm btnDelete"
+                                    data-id="${v.MaNhomHuong}" data-name="${v.TenNhomHuong}">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `);
+
+            });
+
+        }
+    });
+
+}
+
+$(document).ready(function () {
+    LoadNhomHuong();
+});
+
+/*============================ Upload Image ==========================*/
+function uploadImage(fileInput, callback) {
+    let file = fileInput[0].files[0];
+    if (!file) return callback("");
+
+    let fd = new FormData();
+    fd.append("file", file);
+
+    $.ajax({
+        url: "/Perfume_Admin/QlThongTinSP/UploadAnhNhomHuong",
+        type: "POST",
+        data: fd,
+        processData: false,
+        contentType: false,
+        success: res => callback(res.link)
+    });
+}
+
+$("#addAnh").change(function () {
+    $("#previewAdd").attr("src", URL.createObjectURL(this.files[0])).show();
+});
+
+$("#editAnh").change(function () {
+    $("#previewEdit").attr("src", URL.createObjectURL(this.files[0]));
+});
+
+/*============================ Thêm ==========================*/
+$("#btnAdd").click(() => $("#modalAdd").modal("show"));
+
+$("#btnSaveAdd").click(function () {
+
+    uploadImage($("#addAnh"), function (url) {
+
+        $.post('/Perfume_Admin/QlThongTinSP/AddNhomHuong', {
+            ten: $("#addTen").val(),
+            moTa: $("#addMoTa").val(),
+            anh: url
+        }, function (res) {
+            alert(res.msg);
+            if (res.code === 200) {
+                $("#modalAdd").modal("hide");
+                LoadNhomHuong();
+            }
+        });
+
+    });
+
+});
+
+/*============================ Sửa ==========================*/
+$(document).on("click", ".btnEdit", function () {
+
+    let id = $(this).data("id");
+
+    $.ajax({
+        url: "/Perfume_Admin/QlThongTinSP/DetailNhomHuong",
+        type: "GET",
+        data: { id },
+        success: function (res) {
+            let nh = res.nh;
+
+            $("#editId").val(nh.MaNhomHuong);
+            $("#editTen").val(nh.TenNhomHuong);
+            $("#editMoTa").val(nh.MoTa);
+            $("#previewEdit").attr("src", nh.Anh);
+
+            $("#modalEdit").modal("show");
+        }
+    });
+
+});
+
+$("#btnSaveEdit").click(function () {
+
+    uploadImage($("#editAnh"), function (url) {
+
+        $.post("/Perfume_Admin/QlThongTinSP/UpdateNhomHuong", {
+            id: $("#editId").val(),
+            ten: $("#editTen").val(),
+            moTa: $("#editMoTa").val(),
+            anh: url
+        }, function (res) {
+            alert(res.msg);
+            if (res.code === 200) {
+                $("#modalEdit").modal("hide");
+                LoadNhomHuong();
+            }
+        });
+
+    });
+
+});
+
+/*============================ Xóa ==========================*/
+$(document).on("click", ".btnDelete", function () {
+    $("#delId").val($(this).data("id"));
+    $("#delName").text($(this).data("name"));
+    $("#modalDelete").modal("show");
+});
+
+$("#btnConfirmDelete").click(function () {
+
+    $.post("/Perfume_Admin/QlThongTinSP/DeleteNhomHuong", {
+        id: $("#delId").val()
+    }, function (res) {
+        alert(res.msg);
+        if (res.code === 200) {
+            $("#modalDelete").modal("hide");
+            LoadNhomHuong();
+        }
+    });
+
+});
+
+    </script>
+}

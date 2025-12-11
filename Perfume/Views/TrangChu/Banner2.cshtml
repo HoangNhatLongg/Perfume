@@ -1,0 +1,15 @@
+﻿
+@model Perfume.Models.Banner
+
+@if (Model != null)
+{
+    <section id="main-banner2">
+        <img src="@Model.ImageBanner" width="100%" height="500px" />
+        <div class="banner-overlay2">
+            <div class="banner-text">
+                <h1>@Model.Title</h1>
+                <p>@Model.Subtitle</p>
+            </div>
+        </div>
+    </section>
+}

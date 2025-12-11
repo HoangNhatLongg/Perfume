@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - Admin</title>
+    @Scripts.Render("~/bundles/modernizr")
+    <link href="~/Content/Admin.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+
+    <link rel="icon" href="~/Images/Perfumelogo.png">
+
+</head>
+<body>
+    <div class="wrap">
+        <aside class="sidebar">
+            <div class="brand">HELIOS ADMIN</div>
+            <ul class="nav">
+                <li><a class="sidebar1" href="@Url.Action("Index", "QLSanPham")">Sản phẩm</a></li>
+                <li class="dropdown dropright">
+                    <a class="sidebar1 dropdown-toggle" data-toggle="dropdown">
+                        Thông tin sản phẩm
+                    </a>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="@Url.Action("Hang", "QlThongTinSP")">Hãng nước hoa</a>
+                        <a class="dropdown-item" href="@Url.Action("DanhMuc", "QlThongTinSP")">Danh mục</a>
+                        <a class="dropdown-item" href="@Url.Action("NhomHuong", "QlThongTinSP")">Nhóm hương</a>
+                    </div>
+                </li>
+                <li><a class="sidebar1" href="@Url.Action("Index", "QuanLyDonHang")">Đơn hàng</a></li>
+                <li><a class="sidebar1" href="@Url.Action("Index", "QuanLyKhachHang")">Khách hàng</a></li>
+                <li><a class="sidebar1" href="@Url.Action("Index", "ThongKe")">Doanh thu</a></li>
+                <li><a class="sidebar1" href="@Url.Action("Index", "QuanLyMENU")">Quản lý Menu</a></li>
+                <li><a class="sidebar1" href="@Url.Action("Index", "QuanLyBanner")">Quản lý banner</a></li>
+                <li><a class="sidebar1" href="@Url.Action()">Thông tin</a></li>
+            </ul>
+            <div class="TaiKhoan">
+                @if (Session["Admin"] != null)
+                {
+                    var ad = (Perfume.Models.ADMIN)Session["Admin"];
+                    <div style="margin-top:20px;margin-bottom:20px;font-size:14px;opacity:0.9">
+                        Xin chào, @ad.HoTen<br>
+                        <span class="small">Quản lý cửa hàng nước hoa</span> <br />
+                        <a href="@Url.Action("LogOut", "Admin_Home")" style="padding-left: 2px; text-align:center; font-size:12px; color: black">Đăng xuất</a>
+                    </div>
+
+                }
+                else
+                {
+                    <div style="margin-bottom:30px;font-size:16px;opacity:0.9; color: white"><a href="@Url.Action("Login", "Admin_Home")" style="color:black">Đăng nhập</a></div>
+                }
+            </div>
+
+        </aside>
+
+        <main class="content">
+            @RenderBody()
+        </main>
+    </div>
+    @RenderSection("script", required: false)
+   
+</body>
+</html>

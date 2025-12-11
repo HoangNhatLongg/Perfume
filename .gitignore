@@ -1,0 +1,29 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.cache
+*.db
+
+# Build outputs
+bin/
+obj/
+Debug/
+Release/
+
+# Packages
+packages/
+
+# Temporary files
+*.log
+*.tmp
+
+# Entity Framework
+*.edmx.diagram
+
+# Publish files
+*.pubxml
+*.publish.xml
+
+# Others
+Perfume/Perfume.csproj.user

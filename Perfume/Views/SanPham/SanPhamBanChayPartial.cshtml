@@ -1,0 +1,82 @@
+﻿@model List<Perfume.Models.SanPhamVM>
+
+<section id="best-seller" class="container text-center" style="padding:60px 0">
+    <h2 class="text-uppercase" style="font-weight:bold;margin-bottom:15px">
+        Sản phẩm bán chạy
+    </h2>
+
+    <p style="color:#555;margin-bottom:40px;font-size:16px">
+        Những sản phẩm được nhiều khách hàng lựa chọn
+    </p>
+
+    <div id="BestSellerCarousel" class="carousel slide" data-ride="carousel" data-interval="false">
+        <div class="carousel-inner">
+
+            @{
+                int total = Model.Count;
+                int perPage = 4;
+                int pages = (int)Math.Ceiling((double)total / perPage);
+                int index = 0;
+            }
+
+            @for (int page = 0; page < pages; page++)
+            {
+                <div class="item @(page == 0 ? "active" : "")">
+                    <div class="row">
+
+                        @for (int i = index; i < index + perPage && i < total; i++)
+                        {
+                            var data = Model[i];
+                            var sp = data.SanPham;
+                            var bt = data.BienThe; // biến thể có giá
+
+                            <div class="col-xs-6 col-sm-4 col-md-3">
+                                <div class="product-card" style="margin-bottom:25px;">
+                                    <a href="@Url.Action("ChiTietSanPham", "SanPham", new { id = sp.MaSanPham })">
+
+                                        <div style="width:100%; height:220px; background:#fafafa;">
+                                            <img src="@bt.AnhBienThe"
+                                                 alt="@sp.TenSanPham"
+                                                 style="width:100%; height:100%; object-fit:cover;" />
+                                        </div>
+
+                                        <h4 style="margin-top:10px;">
+                                            @sp.TenSanPham @bt.DungTich ml
+                                        </h4>
+
+                                        @if (!string.IsNullOrEmpty(sp.MoTa))
+                                        {
+                                            <p>@sp.MoTa.Substring(0, Math.Min(45, sp.MoTa.Length))...</p>
+                                        }
+
+                                        <p>
+                                            <b style="color:#c00;">@bt.GiaBan.ToString("N0") ₫</b>
+                                        </p>
+                                    </a>
+                                </div>
+                            </div>
+                        }
+
+                    </div>
+                </div>
+
+                index += perPage;
+            }
+        </div>
+
+        <a class="left carousel-control" href="#BestSellerCarousel" data-slide="prev">
+            <span class="glyphicon glyphicon-chevron-left"></span>
+        </a>
+
+        <a class="right carousel-control" href="#BestSellerCarousel" data-slide="next">
+            <span class="glyphicon glyphicon-chevron-right"></span>
+        </a>
+    </div>
+    <div class="text-center" style="margin-top: 30px;">
+        <a href="@Url.Action("SanPhamBanChay", "SanPham")" class="btn btn-default xem-tat-ca-btn">
+            <b>Xem tất cả >></b>
+        </a>
+    </div>
+
+</section>
+

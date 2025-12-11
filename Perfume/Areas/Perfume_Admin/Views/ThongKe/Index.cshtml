@@ -1,0 +1,171 @@
+﻿@{
+    ViewBag.Title = "Thống kê doanh thu";
+    Layout = "~/Areas/Perfume_Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center">Thống kê doanh thu</h2>
+
+<hr />
+
+<div class="row">
+
+    <!-- Doanh thu theo ngày -->
+    <div class="col-md-4">
+        <h4>Doanh thu theo ngày</h4>
+
+        <input type="date" id="NgayChon" class="form-control" />
+        <button class="btn btn-primary" onclick="LoadNgay()" style="margin-top:10px">Xem doanh thu</button>
+
+        <span id="dtNgay" style="display:block;margin-top:10px;font-size:22px;font-weight:bold;color:green">
+            0 đ
+        </span>
+    </div>
+
+    <!-- Doanh thu theo tháng -->
+    <div class="col-md-4">
+        <h4>Doanh thu theo tháng</h4>
+
+        <div class="row">
+            <div class="col-md-6">
+                <select id="ThangChon" class="form-control">
+                    @for (int m = 1; m <= 12; m++)
+                    {
+                        <option value="@m">@m</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <select id="NamChon_Thang" class="form-control">
+                    @for (int y = 2023; y <= DateTime.Now.Year; y++)
+                    {
+                        <option value="@y">@y</option>
+                    }
+                </select>
+            </div>
+        </div>
+
+        <button class="btn btn-primary" style="margin-top:10px" onclick="LoadThang()">Xem doanh thu</button>
+
+        <span id="dtThang" style="display:block;margin-top:10px;font-size:22px;font-weight:bold;color:blue">
+            0 đ
+        </span>
+    </div>
+
+    <!-- Doanh thu theo năm -->
+    <div class="col-md-4">
+        <h4>Doanh thu theo năm</h4>
+
+        <select id="NamChon" class="form-control">
+            @for (int y = 2023; y <= DateTime.Now.Year; y++)
+            {
+                <option value="@y">@y</option>
+            }
+        </select>
+
+        <button class="btn btn-primary" onclick="LoadNam()" style="margin-top:10px">Xem doanh thu</button>
+
+        <span id="dtNam" style="display:block;margin-top:10px;font-size:22px;font-weight:bold;color:red">
+            0 đ
+        </span>
+    </div>
+
+</div>
+
+<hr />
+
+<h3 class="text-center">Biểu đồ doanh thu 7 ngày gần nhất</h3>
+<canvas id="chartRevenue7Days" width="900" height="300"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    $(document).ready(function () {
+
+        LoadNgayMacDinh();
+        LoadThangMacDinh();
+        LoadNamMacDinh();
+
+        LoadChart();
+    });
+
+    // Load mặc định hôm nay
+    function LoadNgayMacDinh() {
+        $.get('/Perfume_Admin/ThongKe/DoanhThuNgay', function (res) {
+            $("#dtNgay").text(res.toLocaleString() + " đ");
+        });
+    }
+
+    // Theo ngày chọn
+    function LoadNgay() {
+        var d = $("#NgayChon").val();
+        $.get('/Perfume_Admin/ThongKe/DoanhThuNgay?ngay=' + d, function (res) {
+            $("#dtNgay").text(res.toLocaleString() + " đ");
+        });
+    }
+
+    // Load tháng mặc định
+    function LoadThangMacDinh() {
+        $.get('/Perfume_Admin/ThongKe/DoanhThuThang', function (res) {
+            $("#dtNgay").text(Number(res).toLocaleString() + " đ");
+        });
+    }
+
+    // Theo tháng chọn
+    function LoadThang() {
+        var month = $("#ThangChon").val();
+        var year = $("#NamChon_Thang").val();
+
+        $.get(`/Perfume_Admin/ThongKe/DoanhThuThang?thang=${month}&nam=${year}`, function (res) {
+            $("#dtThang").text(res.toLocaleString() + " đ");
+        });
+    }
+
+    // Load năm mặc định
+    function LoadNamMacDinh() {
+        $.get('/Perfume_Admin/ThongKe/DoanhThuNam', function (res) {
+            $("#dtNam").text(res.toLocaleString() + " đ");
+        });
+    }
+
+    // Theo năm chọn
+    function LoadNam() {
+        var year = $("#NamChon").val();
+
+        $.get('/Perfume_Admin/ThongKe/DoanhThuNam?nam=' + year, function (res) {
+            $("#dtNam").text(res.toLocaleString() + " đ");
+        });
+    }
+
+    // Biểu đồ doanh thu
+    function LoadChart() {
+        $.get('/Perfume_Admin/ThongKe/Chart7Days', function (res) {
+
+            const ctx = document.getElementById("chartRevenue7Days");
+
+            new Chart(ctx, {
+                type: "line",
+                data: {
+                    labels: res.labels,
+                    datasets: [{
+                        label: "Doanh thu (đ)",
+                        data: res.data,
+                        borderWidth: 3,
+                        borderColor: "rgb(0, 123, 255)",
+                        backgroundColor: "rgba(0, 123, 255, 0.25)",
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+        });
+    }
+</script>

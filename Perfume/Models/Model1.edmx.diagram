@@ -26,6 +26,15 @@
         <AssociationConnector Association="PerfumeModel.FK__YeuThich__MaSanP__49C3F6B7" ManuallyRouted="false" />
         <EntityTypeShape EntityType="PerfumeModel.NhomHuong" Width="1.5" PointX="7.375" PointY="8.875" />
         <AssociationConnector Association="PerfumeModel.FK__SanPham__MaNhomH__5CD6CB2B" />
+        <EntityTypeShape EntityType="PerfumeModel.ADMIN" Width="1.5" PointX="9.375" PointY="8.75" />
+        <EntityTypeShape EntityType="PerfumeModel.MENU" Width="1.5" PointX="10.375" PointY="0.75" />
+        <EntityTypeShape EntityType="PerfumeModel.TRANGTIN" Width="1.5" PointX="10.375" PointY="3.75" />
+        <EntityTypeShape EntityType="PerfumeModel.GioHang" Width="1.5" PointX="5.25" PointY="12.5" />
+        <EntityTypeShape EntityType="PerfumeModel.GioHangItem" Width="1.5" PointX="7.5" PointY="12.5" />
+        <AssociationConnector Association="PerfumeModel.FK_GH_Item_BienThe" />
+        <AssociationConnector Association="PerfumeModel.FK_GH_Item_GioHang" />
+        <AssociationConnector Association="PerfumeModel.FK_GioHang_User" />
+        <EntityTypeShape EntityType="PerfumeModel.Banner" Width="1.5" PointX="11.375" PointY="6.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

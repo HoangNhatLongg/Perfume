@@ -1,0 +1,85 @@
+﻿@model List<Perfume.Models.DonHang>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Areas/Perfume_Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Quản lý đơn hàng</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Mã</th>
+            <th>Khách hàng</th>
+            <th>Tổng tiền</th>
+            <th>Ngày đặt</th>
+            <th>PT Thanh toán</th>
+            <th>Trạng thái</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>#@item.MaDonHang</td>
+                <td>@item.KhachHang.HoTen</td>
+                <td>@string.Format("{0:N0} ₫", item.TongTien)</td>
+                <td>@item.NgayDatHang.Value.ToString("dd/MM/yyyy")</td>
+                <td>@item.PhuongThucThanhToan</td>
+
+                <td>
+                    @Html.DropDownList("TrangThai",
+                        new SelectList(new[] { "Chờ xác nhận", "Đang giao", "Hoàn thành", "Đã hủy" }, item.TrangThai),
+                        new { @class = "form-control dropdown-status", dataid = item.MaDonHang })
+                </td>
+
+                <td>
+                    <a href="@Url.Action("XemChiTiet", new { id=item.MaDonHang })" class="btn btn-info btn-sm">Chi tiết</a>
+                    <a href="@Url.Action("HuyDonHang", new { id=item.MaDonHang })" class="btn btn-danger btn-sm">Hủy</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section script {
+    <script>
+    $(".dropdown-status").change(function () {
+        var id = $(this).attr("dataid");
+        var status = $(this).val();
+
+        $.post("/Admin/QuanLyDonHang/CapNhatTrangThai",
+            { id: id, trangThai: status },
+            function (res) {
+                if (res.success) {
+                    alert("Đã cập nhật trạng thái!");
+                }
+            });
+    });
+        $(".dropdown-status").change(function () {
+            let value = $(this).val();
+            let id = $(this).attr("dataid");
+
+            $.ajax({
+                url: "/Perfume_Admin/QuanLyDonHang/CapNhatTrangThai",
+                type: "POST",
+                data: {
+                    id: id,
+                    trangThai: value
+                },
+                success: function (res) {
+                    if (res.status === true) {
+                        alert("Cập nhật thành công!");
+                    } else {
+                        alert("Cập nhật thất bại!");
+                    }
+                },
+                error: function () {
+                    alert("Lỗi kết nối server!");
+                }
+            });
+        });
+    </script>
+}

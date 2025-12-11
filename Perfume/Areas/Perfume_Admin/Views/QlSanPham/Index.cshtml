@@ -1,0 +1,527 @@
+﻿@{
+    ViewBag.Title = "Quản lý Sản Phẩm";
+    Layout = "~/Areas/Perfume_Admin/Views/Shared/_Layout.cshtml";
+}
+
+<h3 class="mb-3">Quản lý Sản Phẩm</h3>
+
+<p>
+    <button class="btn btn-success" id="btnAdd">
+        <i class="fa fa-plus"></i> Thêm Sản Phẩm
+    </button>
+</p>
+
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>Tên SP</th>
+            <th>Hãng</th>
+            <th>Danh mục</th>
+            <th>Nhóm hương</th>
+            <th>Ảnh</th>
+            <th>Trạng thái</th>
+            <th width="150" class="text-right">Chức năng</th>
+        </tr>
+    </thead>
+    <tbody id="tblSP"></tbody>
+</table>
+
+<!-- ======================= MODAL THÊM SP ======================= -->
+<div class="modal fade" id="modalAdd" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Thêm Sản Phẩm</h5>
+                <button class="close" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+
+            <div class="modal-body">
+
+                <label>Tên sản phẩm</label>
+                <input class="form-control" id="addTenSP" />
+
+                <label>Mô tả</label>
+                <textarea class="form-control" id="addMoTa"></textarea>
+
+                <label>Ảnh</label>
+                <input type="file" id="addAnh" class="form-control" accept="image/*">
+                <img id="previewAddAnh" style="width:120px; margin-top:10px; display:none" />
+
+                <label>Hãng</label>
+                @Html.DropDownList("addMaHang", (SelectList)ViewBag.MaHang, "-- chọn hãng --", new { @class = "form-control" })
+
+                <label>Danh mục</label>
+                @Html.DropDownList("addMaDanhMuc", (SelectList)ViewBag.MaDanhMuc, "-- chọn danh mục --", new { @class = "form-control" })
+
+                <label>Nhóm hương</label>
+                @Html.DropDownList("addMaNhomHuong", (SelectList)ViewBag.MaNhomHuong, "-- chọn nhóm hương --", new { @class = "form-control" })
+
+                <label>Độ lưu hương</label>
+                <input class="form-control" id="addDoLuuHuong" />
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="btnSaveAdd">Lưu</button>
+                <button class="btn btn-secondary" data-dismiss="modal">Hủy</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ======================= MODAL CHI TIẾT ======================= -->
+<div class="modal fade" id="modalDetail">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5>Chi tiết sản phẩm</h5>
+                <button class="close" data-dismiss="modal"><span>&times;</span></button>
+            </div>
+
+            <div class="modal-body">
+
+                <input type="hidden" id="detailMaSP">
+
+                <div class="row">
+                    <div class="col-md-6">
+
+                        <label>Tên sản phẩm</label>
+                        <input class="form-control" id="detailTenSP" />
+
+                        <label>Mô tả</label>
+                        <textarea class="form-control" id="detailMoTa"></textarea>
+
+                        <label>Độ lưu hương</label>
+                        <input class="form-control" id="detailDoLuuHuong" />
+
+                        <label>Ảnh sản phẩm</label>
+                        <input type="file" id="detailAnh" class="form-control" accept="image/*">
+                        <img id="previewDetailAnh" style="width:120px; margin-top:10px" />
+
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>Hãng</label>
+                        @Html.DropDownList("detailMaHang", (SelectList)ViewBag.MaHang, "-- chọn hãng --", new { @class = "form-control" })
+
+                        <label>Danh mục</label>
+                        @Html.DropDownList("detailMaDanhMuc", (SelectList)ViewBag.MaDanhMuc, "-- chọn danh mục --", new { @class = "form-control" })
+
+                        <label>Nhóm hương</label>
+                        @Html.DropDownList("detailMaNhomHuong", (SelectList)ViewBag.MaNhomHuong, "-- chọn nhóm hương --", new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <hr />
+
+                <h5>Biến thể</h5>
+
+                <table class="table table-bordered" id="variantTable">
+                    <thead>
+                        <tr>
+                            <th>Dung tích</th>
+                            <th>Nồng độ</th>
+                            <th>Giá bán</th>
+                            <th>SL</th>
+                            <th>Ảnh</th>
+                            <th width="60"></th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+
+                <button class="btn btn-secondary" id="btnAddVariantRow">+ Thêm dòng</button>
+                <button class="btn btn-success" id="btnSaveVariantRows">Lưu biến thể mới</button>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-warning" id="btnSaveUpdate">Lưu thay đổi</button>
+                <button class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ======================= MODAL XÓA ======================= -->
+<div class="modal fade" id="modalDelete">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header"><h5>Xóa sản phẩm</h5></div>
+
+            <div class="modal-body">
+                Bạn muốn xóa <b id="deleteTenSP"></b>?
+                <input type="hidden" id="deleteMaSP">
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-danger" id="btnConfirmDelete">Xóa</button>
+                <button class="btn btn-secondary" data-dismiss="modal">Hủy</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section script {
+
+<script>
+
+    function LoadSP() {
+        $.get('@Url.Action("DsSanPham", "QlSanPham", new { area="Perfume_Admin" })', function(res) {
+
+            $("#tblSP").empty();
+
+            res.ds.forEach(v => {
+
+                $("#tblSP").append(`
+                    <tr data-id="${v.MaSanPham}">
+                        <td>${v.TenSanPham}</td>
+                        <td>${v.TenHang}</td>
+                        <td>${v.TenDanhMuc}</td>
+                        <td>${v.TenNhomHuong}</td>
+                        <td><img src="${v.Anh}" style="width:60px"></td>
+
+                        <td>
+                            <label class="switch">
+                                <input type="checkbox" class="toggleStatus" data-id="${v.MaSanPham}" ${v.TrangThai ? "checked" : ""}>
+                                <span class="slider round"></span>
+                            </label>
+                        </td>
+
+                        <td class="text-right">
+                            <button name="view" class="btn btn-info btn-sm"><i class="fa fa-eye"></i></button>
+                            <button name="delete" class="btn btn-danger btn-sm"><i class="fa fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `);
+            });
+        });
+    }
+
+    $(LoadSP);
+
+    /* ========================= ẢNH THÊM ========================= */
+    $("#addAnh").change(function () {
+        let f = this.files[0];
+        if (f) $("#previewAddAnh").attr("src", URL.createObjectURL(f)).show();
+    });
+
+    function uploadImage(inputId, callback) {
+        let file = $(inputId)[0].files[0];
+
+        if (!file) return callback("");
+
+        let fd = new FormData();
+        fd.append("file", file);
+
+        $.ajax({
+            url: '@Url.Action("UploadImage", "QlSanPham", new { area="Perfume_Admin" })',
+            type: "POST",
+            data: fd,
+            contentType: false,
+            processData: false,
+            success: res => callback(res.link)
+        });
+    }
+
+    /* ========================= Thêm SP ========================= */
+    $("#btnAdd").click(() => {
+        $("#modalAdd input, #modalAdd textarea").val("");
+        $("#previewAddAnh").hide();
+        $("#modalAdd").modal("show");
+    });
+
+    $("#btnSaveAdd").click(function () {
+
+        uploadImage("#addAnh", function (img) {
+
+            $.post('@Url.Action("Add", "QlSanPham", new { area="Perfume_Admin" })', {
+                tenSanPham: $("#addTenSP").val(),
+                moTa: $("#addMoTa").val(),
+                anh: img,
+                maHang: $("#addMaHang").val(),
+                maDanhMuc: $("#addMaDanhMuc").val(),
+                maNhomHuong: $("#addMaNhomHuong").val(),
+                doLuuHuong: $("#addDoLuuHuong").val()
+            }, function (res) {
+
+                alert(res.msg);
+                if (res.code === 200) {
+                    $("#modalAdd").modal("hide");
+                    LoadSP();
+                }
+            });
+        });
+    });
+
+    /* ========================= Xem chi tiết ========================= */
+    $(document).on("click", "button[name='view']", function () {
+
+        let id = $(this).closest("tr").data("id");
+
+        $.get('@Url.Action("Detail","QlSanPham", new { area="Perfume_Admin" })', { id }, function (res) {
+
+            let sp = res.sp;
+
+            $("#detailMaSP").val(sp.MaSanPham);
+            $("#detailTenSP").val(sp.TenSanPham);
+            $("#detailMoTa").val(sp.MoTa);
+            $("#detailDoLuuHuong").val(sp.DoLuuHuong);
+            $("#previewDetailAnh").attr("src", sp.Anh);
+
+            $("#detailMaHang").val(sp.MaHang);
+            $("#detailMaDanhMuc").val(sp.MaDanhMuc);
+            $("#detailMaNhomHuong").val(sp.MaNhomHuong);
+
+            $("#variantTable tbody").empty();
+
+            sp.BienThe.forEach(v => {
+                $("#variantTable tbody").append(`
+                    <tr data-id="${v.MaBienThe}">
+                        <td>${v.DungTich}</td>
+                        <td>${v.NongDo}</td>
+                        <td>${v.GiaBan}</td>
+                        <td>${v.SoLuongTon}</td>
+                        <td><img src="${v.AnhBienThe}" style="width:60px"></td>
+
+                        <td>
+                            <button class="btn btn-danger btn-sm btnDeleteVariant">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `);
+            });
+
+            $("#modalDetail").modal("show");
+        });
+    });
+
+    /* ========================= Lưu cập nhật SP ========================= */
+    $("#detailAnh").change(function () {
+        let f = this.files[0];
+        if (f) $("#previewDetailAnh").attr("src", URL.createObjectURL(f));
+    });
+
+    $("#btnSaveUpdate").click(function () {
+
+        uploadImage("#detailAnh", function (img) {
+
+            let finalImg = img || $("#previewDetailAnh").attr("src");
+
+            $.post('@Url.Action("Update","QlSanPham", new { area="Perfume_Admin" })', {
+                id: $("#detailMaSP").val(),
+                tenSanPham: $("#detailTenSP").val(),
+                moTa: $("#detailMoTa").val(),
+                anh: finalImg,
+                maHang: $("#detailMaHang").val(),
+                maDanhMuc: $("#detailMaDanhMuc").val(),
+                maNhomHuong: $("#detailMaNhomHuong").val(),
+                doLuuHuong: $("#detailDoLuuHuong").val()
+            }, function (res) {
+
+                alert(res.msg);
+
+                if (res.code === 200) {
+                    $("#modalDetail").modal("hide");
+                    LoadSP();
+                }
+            });
+        });
+    });
+
+    /* ========================= Thêm dòng biến thể ========================= */
+    $("#btnAddVariantRow").click(function () {
+
+        $("#variantTable tbody").append(`
+            <tr class="new-variant">
+                <td><input class="form-control" name="DungTich" type="number"></td>
+                <td><input class="form-control" name="NongDo"></td>
+                <td><input class="form-control" name="GiaBan" type="number"></td>
+                <td><input class="form-control" name="SoLuongTon" type="number"></td>
+                <td><input type="file" name="AnhBienThe" class="form-control" accept="image/*"></td>
+
+                <td>
+                    <button class="btn btn-danger btn-sm btnRemoveRow">
+                        <i class="fa fa-times"></i>
+                    </button>
+                </td>
+            </tr>
+        `);
+    });
+
+    $(document).on("click", ".btnRemoveRow", function () {
+        $(this).closest("tr").remove();
+    });
+
+    /* ========================= Lưu biến thể mới ========================= */
+    $("#btnSaveVariantRows").click(function () {
+
+        let spId = $("#detailMaSP").val();
+        let rows = $("#variantTable tbody tr.new-variant");
+
+        if (rows.length === 0) return alert("Không có biến thể mới");
+
+        let tasks = [];
+
+        rows.each(function () {
+
+            let tr = $(this);
+
+            let fileInput = tr.find("input[name='AnhBienThe']")[0];
+
+            let data = {
+                MaSanPham: spId,
+                DungTich: tr.find("input[name='DungTich']").val(),
+                NongDo: tr.find("input[name='NongDo']").val(),
+                GiaBan: tr.find("input[name='GiaBan']").val(),
+                SoLuongTon: tr.find("input[name='SoLuongTon']").val(),
+                AnhBienThe: ""
+            };
+
+            let p = new Promise(resolve => {
+
+                if (!fileInput.files.length)
+                    return resolve(data);
+
+                let fd = new FormData();
+                fd.append("file", fileInput.files[0]);
+
+                $.ajax({
+                    url: '@Url.Action("UploadVariantImage","QlSanPham", new { area="Perfume_Admin" })',
+                    type: "POST",
+                    data: fd,
+                    contentType: false,
+                    processData: false,
+                    success: function (res) {
+                        data.AnhBienThe = res.link;
+                        resolve(data);
+                    }
+                });
+            });
+
+            tasks.push(p);
+        });
+
+        Promise.all(tasks).then(list => {
+
+            $.ajax({
+                url: '@Url.Action("AddVariantList", "QlSanPham", new { area="Perfume_Admin" })',
+                type: "POST",
+                data: JSON.stringify(list),
+                contentType: "application/json; charset=utf-8",
+                success: function (res) {
+
+                    alert(res.msg);
+                    if (res.code === 200) {
+                        $("#modalDetail").modal("hide");
+                        LoadSP();
+                    }
+                }
+            });
+        });
+    });
+
+    /* ========================= XÓA BIẾN THỂ ========================= */
+    $(document).on("click", ".btnDeleteVariant", function () {
+
+        let id = $(this).closest("tr").data("id");
+
+        if (!confirm("Xóa biến thể này?")) return;
+
+        $.post('@Url.Action("DeleteVariant","QlSanPham", new { area="Perfume_Admin" })',
+        { maBienThe: id }, function (res) {
+
+            alert(res.msg);
+            if (res.code === 200) {
+                $("#modalDetail").modal("hide");
+                LoadSP();
+            }
+        });
+    });
+
+    /* ========================= XÓA SẢN PHẨM ========================= */
+    $(document).on("click", "button[name='delete']", function () {
+
+        $("#deleteMaSP").val($(this).closest("tr").data("id"));
+        $("#deleteTenSP").text($(this).closest("tr").find("td:first").text());
+
+        $("#modalDelete").modal("show");
+    });
+
+    $("#btnConfirmDelete").click(function () {
+
+        $.post('@Url.Action("Delete", "QlSanPham", new { area="Perfume_Admin" })',
+        { id: $("#deleteMaSP").val() }, function (res) {
+
+            alert(res.msg);
+            if (res.code === 200) {
+                $("#modalDelete").modal("hide");
+                LoadSP();
+            }
+        });
+    });
+
+    /* ========================= Toggle trạng thái ========================= */
+    $(document).on("change", ".toggleStatus", function () {
+
+        $.post('@Url.Action("ToggleStatus","QlSanPham", new { area="Perfume_Admin" })',
+        { id: $(this).data("id"), status: $(this).is(":checked") },
+        function (res) {
+            if (res.code !== 200) alert(res.msg);
+        });
+    });
+
+</script>
+}
+
+    <!-- ========================= CSS ========================= -->
+    <style>
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 46px;
+            height: 24px;
+        }
+
+            .switch input {
+                opacity: 0;
+                width: 0;
+                height: 0;
+            }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background: #ccc;
+            transition: .3s;
+            border-radius: 34px;
+        }
+
+            .slider:before {
+                content: "";
+                position: absolute;
+                height: 18px;
+                width: 18px;
+                left: 3px;
+                bottom: 3px;
+                background: white;
+                transition: .3s;
+                border-radius: 50%;
+            }
+
+        input:checked + .slider {
+            background: #28a745;
+        }
+
+            input:checked + .slider:before {
+                transform: translateX(22px);
+            }
+</style>

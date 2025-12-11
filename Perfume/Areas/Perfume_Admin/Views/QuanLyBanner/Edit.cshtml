@@ -1,0 +1,45 @@
+﻿@model Perfume.Models.Banner
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Areas/Perfume_Admin/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<h2>Chỉnh sửa Banner</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(x => x.Id)
+
+    <div class="form-group">
+        <label>Tiêu đề</label>
+        @Html.TextBoxFor(x => x.Title, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>Mô tả</label>
+        @Html.TextBoxFor(x => x.Subtitle, new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        <label>Ảnh banner</label>
+        @Html.TextBoxFor(x => x.ImageBanner, new { @class = "form-control" })
+
+        <img src="@Model.ImageBanner" width="300" style="margin-top:15px" />
+    </div>
+
+    <div class="form-group">
+        <label>Hiển thị</label>
+        @Html.CheckBoxFor(x => x.IsActive ?? false)
+
+    </div>
+
+    <div class="form-group">
+        <label>Vị trí</label>
+        @Html.TextBoxFor(x => x.Position, new { @class = "form-control" })
+    </div>
+
+    <input type="submit" class="btn btn-success" value="Cập nhật" />
+}
+

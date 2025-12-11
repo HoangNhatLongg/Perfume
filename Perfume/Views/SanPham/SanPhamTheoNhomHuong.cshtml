@@ -1,28 +1,173 @@
 ﻿
+
 @model IEnumerable<Perfume.Models.SanPham>
 @{
-    ViewBag.Title = "SanPhamTheoNhomHuong";
+    ViewBag.Title = ViewBag.NhomHuong;
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
+<style>
+    /* Reset & Fonts */
+    .category-page {
+        padding: 50px 0;
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        color: #333;
+    }
 
-<section class="container" style="padding:30px 0;">
-    <h2 class="text-uppercase" style="font-weight:bold;">
-        @ViewBag.NhomHuong
-    </h2>
+    /* Header Danh mục */
+    .cat-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
 
-    <div class="row" style="margin-top:20px;">
-        @foreach (var item in Model)
+    .cat-title {
+        font-size: 28px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+    }
+
+    .cat-subtitle {
+        font-size: 14px;
+        color: #777;
+        font-style: italic;
+    }
+
+    /* Card Sản phẩm */
+    .product-card {
+        margin-bottom: 30px;
+        transition: all 0.3s ease;
+        text-decoration: none !important; /* Bỏ gạch chân link */
+        display: block;
+    }
+
+    /* Bao quanh ảnh để xử lý hover */
+    .product-img-wrap {
+        position: relative;
+        overflow: hidden; /* Để ảnh zoom không bị tràn ra ngoài */
+        background: #f9f9f9;
+        padding-top: 120%; /* Tạo khung tỉ lệ khung hình chữ nhật đứng (Luxury style) */
+        width: 100%;
+    }
+
+    .product-img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Giúp ảnh luôn lấp đầy khung mà không bị méo */
+        transition: transform 0.5s ease;
+    }
+
+    /* Hiệu ứng zoom khi hover */
+    .product-card:hover .product-img {
+        transform: scale(1.05);
+    }
+
+    /* Thông tin sản phẩm */
+    .product-info {
+        padding-top: 15px;
+        text-align: center;
+    }
+
+    .product-brand {
+        font-size: 11px;
+        text-transform: uppercase;
+        color: #999;
+        margin-bottom: 5px;
+        letter-spacing: 1px;
+    }
+
+    .product-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: #000;
+        margin: 0 0 5px;
+        text-transform: uppercase;
+        display: -webkit-box;
+        -webkit-line-clamp: 2; /* Giới hạn 2 dòng tên */
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .product-price {
+        font-size: 14px;
+        color: #333;
+        font-weight: 500;
+    }
+
+    .product-card:hover .product-name {
+        color: #555;
+    }
+    .current-price {
+        font-size: 18px;
+        color: #000;
+    }
+
+    .old-price {
+        text-decoration: line-through;
+        color: #999;
+        font-size: 16px;
+        font-weight: normal;
+    }
+</style>
+
+<section class="container category-page">
+
+    <div class="cat-header">
+        <h2 class="cat-title">@ViewBag.NhomHuong</h2>
+        <div class="cat-subtitle">@ViewBag.MoTa</div>
+    </div>
+
+    <div class="row">
+        @if (Model != null && Model.Any())
         {
-            <div class="col-xs-6 col-sm-4 col-md-3 text-center">
-                <div class="product-item" style="margin-bottom:20px;">
-                    <a href="@Url.Action("ChiTiet", "SanPham", new { id = item.MaSanPham })">
-                        <img src="@Url.Content("~/Images/" + item.Anh)" width="150" height="180" />
-                        <h4>@item.TenSanPham</h4>
+            foreach (var item in Model)
+            {
+                decimal giaBan = 0;
+                if (item.BienTheSanPhams != null && item.BienTheSanPhams.Any())
+                {
+                    giaBan = (decimal)item.BienTheSanPhams.FirstOrDefault().GiaBan;
+                }
+
+                <div class="col-xs-6 col-sm-6 col-md-3">
+                    <a href="@Url.Action("ChiTietSanPham", "SanPham", new { id = item.MaSanPham })" class="product-card">
+
+                        <div class="product-img-wrap">
+                            <img src="@item.Anh" class="product-img" alt="@item.TenSanPham" />
+                        </div>
+
+                        <div class="product-info">
+                            @if (item.HangNuocHoa != null)
+                            {
+                                <div class="product-brand">@item.HangNuocHoa.TenHang</div>
+                            }
+
+                            <h3 class="product-name">@item.TenSanPham</h3>
+
+                            <div class="product-price">
+                                @if (giaBan > 0)
+                                {
+                                    <span class="current-price" id="gia">@giaBan.ToString("N0")₫   </span>
+                                    <span class="old-price">   @((giaBan + 50000).ToString("N0"))₫</span>
+                                }
+                                else
+                                {
+                                    <span style="font-size:12px; color:#888">Đang cập nhật</span>
+                                }
+                            </div>
+                        </div>
                     </a>
                 </div>
+            }
+        }
+        else
+        {
+            <div class="col-md-12 text-center">
+                <p>Chưa có sản phẩm nào trong danh mục này.</p>
             </div>
         }
     </div>
 </section>
-

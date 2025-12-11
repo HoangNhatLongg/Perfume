@@ -1,0 +1,74 @@
+﻿
+@model List<Perfume.Models.SanPhamVM>
+
+<section id="autumn-winter" class="container text-center" style="padding:60px 0">
+    <h2 class="text-uppercase" style="font-weight:bold;margin-bottom:15px">
+        Sản phẩm mới nhất
+    </h2>
+    <p style="color:#555;margin-bottom:40px;font-size:16px">
+        Các sản phẩm nổi bật được cập nhật gần đây
+    </p>
+
+    <div id="autumnCarousel" class="carousel slide" data-ride="carousel" data-interval="false">
+        <div class="carousel-inner">
+
+            @{
+                int total = Model.Count;
+                int perPage = 4;
+                int pages = (int)Math.Ceiling((double)total / perPage);
+                int index = 0;
+            }
+
+            @for (int p = 0; p < pages; p++)
+            {
+                <div class="item @(p == 0 ? "active" : "")">
+                    <div class="row">
+
+                        @for (int i = index; i < index + perPage && i < total; i++)
+                        {
+                            var sp = Model[i];
+
+                            <div class="col-xs-6 col-sm-4 col-md-3">
+                                <div class="product-card">
+                                    <a href="@Url.Action("ChiTietSanPham", "SanPham", new { id = sp.SanPham.MaSanPham })">
+
+                                        <img src="@sp.BienThe.AnhBienThe"
+                                             alt="@sp.SanPham.TenSanPham"
+                                             style="width:100%; height:220px; object-fit:cover" />
+
+                                        <h4>@sp.SanPham.TenSanPham @sp.BienThe.DungTich ml</h4>
+
+                                        <p>@sp.SanPham.MoTa.Substring(0, Math.Min(40, sp.SanPham.MoTa.Length))...</p>
+
+                                        <p>
+                                            <b>@string.Format("{0:N0} VND", sp.BienThe.GiaBan)</b>
+                                        </p>
+
+                                    </a>
+                                </div>
+                            </div>
+                        }
+
+                    </div>
+                </div>
+
+                index += perPage;
+            }
+
+        </div>
+
+        <a class="left carousel-control" href="#autumnCarousel" data-slide="prev">
+            <span class="glyphicon glyphicon-chevron-left"></span>
+        </a>
+
+        <a class="right carousel-control" href="#autumnCarousel" data-slide="next">
+            <span class="glyphicon glyphicon-chevron-right"></span>
+        </a>
+    </div>
+    <div class="text-center" style="margin-top: 30px;">
+        <a href="@Url.Action("DanhSachSanPham", "SanPham")" class="btn btn-default xem-tat-ca-btn">
+            <b>Xem tất cả >></b>
+        </a>
+    </div>
+
+</section>
